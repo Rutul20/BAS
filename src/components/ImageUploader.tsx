@@ -111,10 +111,10 @@ export default function ImageUploader({
   return (
     <div className="space-y-2">
       <div className="flex items-center justify-between">
-        <label className="block text-xs font-black uppercase tracking-wider text-slate-950">
-          {label} {required && <span className="text-[#F70063]">*</span>}
+        <label className="block text-xs font-black uppercase tracking-wider t-head">
+          {label} {required && <span className="text-[#FCA311]">*</span>}
         </label>
-        <span className="text-[11px] font-bold text-slate-500">{sublabel}</span>
+        <span className="text-[11px] font-bold t-body">{sublabel}</span>
       </div>
 
       <input
@@ -127,28 +127,28 @@ export default function ImageUploader({
 
       {image ? (
         // Preview State - Bold architectural box
-        <div className="relative p-4 bg-white border-2 border-slate-950 shadow-sm">
+        <div className="relative p-4 rounded-2xl bg-[#003566]/10 border border-[#003566]/20 shadow-[0_14px_28px_-18px_rgba(0,0,0,0.55)]">
           <div className="flex flex-col sm:flex-row items-center gap-4">
-            <div className="w-24 h-32 relative bg-slate-100 border border-slate-950 shrink-0 overflow-hidden">
+            <div className="w-24 h-32 relative bg-[#003566]/10 rounded-lg shrink-0 overflow-hidden">
               <img
                 src={image.previewUrl}
                 alt={`${side} preview`}
                 className="w-full h-full object-contain"
               />
-              <div className="absolute top-1 right-1 bg-slate-950 text-white p-0.5 shadow-sm">
-                <CheckCircle2 className="w-3.5 h-3.5 text-[#00CC66]" />
+              <div className="absolute top-1 right-1 rounded-full bg-[#14213D] text-white p-0.5">
+                <CheckCircle2 className="w-3.5 h-3.5 text-white/80" />
               </div>
             </div>
 
             <div className="flex-1 text-center sm:text-left space-y-1 overflow-hidden">
-              <p className="text-sm font-black text-slate-950 truncate">{image.name}</p>
-              <p className="text-xs text-slate-600 font-mono font-bold">{image.sizeFormatted}</p>
+              <p className="text-sm font-black t-head truncate">{image.name}</p>
+              <p className="text-xs t-body font-mono font-bold">{image.sizeFormatted}</p>
 
               <div className="flex items-center justify-center sm:justify-start gap-2 pt-2">
                 <button
                   type="button"
                   onClick={triggerSelect}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-slate-950 text-xs font-black uppercase tracking-wider text-slate-950 bg-white hover:bg-slate-950 hover:text-white transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-[#003566]/20 text-xs font-black uppercase tracking-wider t-head bg-white hover:bg-[#14213D] hover:text-white transition-colors"
                 >
                   <RefreshCw className="w-3 h-3" />
                   <span>Replace Photo</span>
@@ -156,7 +156,7 @@ export default function ImageUploader({
                 <button
                   type="button"
                   onClick={handleRemove}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-slate-950 text-xs font-black uppercase tracking-wider text-[#F70063] bg-white hover:bg-[#F70063] hover:text-white transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-[#003566]/20 text-xs font-black uppercase tracking-wider text-[#FCA311] bg-white hover:bg-[#000000] hover:text-white transition-colors"
                 >
                   <X className="w-3 h-3" />
                   <span>Remove</span>
@@ -173,29 +173,29 @@ export default function ImageUploader({
           onDragOver={handleDrag}
           onDrop={handleDrop}
           onClick={triggerSelect}
-          className={`relative border-2 border-dashed p-8 text-center cursor-pointer transition-all duration-150 ${
+          className={`relative rounded-2xl border-2 border-dashed p-8 text-center cursor-pointer transition-all duration-150 ${
             dragActive
-              ? 'border-slate-950 bg-slate-100'
+              ? 'border-[#14213D] bg-[#003566]/10'
               : displayError
-              ? 'border-[#F70063] bg-rose-50/50'
-              : 'border-slate-950 hover:bg-slate-50 bg-white'
+              ? 'border-[#000000] bg-[#FCA311]/60'
+              : 'border-[#14213D]/40 hover:bg-[#003566]/10 bg-white'
           }`}
         >
           <div className="flex flex-col items-center justify-center space-y-3">
-            <div className="w-12 h-12 bg-white border-2 border-slate-950 shadow-sm flex items-center justify-center text-slate-950">
-              <UploadCloud className="w-6 h-6 text-[#2391FF]" />
+            <div className="w-12 h-12 rounded-full bg-[#14213D] text-white flex items-center justify-center">
+              <UploadCloud className="w-6 h-6" />
             </div>
 
             <div>
-              <p className="text-sm font-black text-slate-950 uppercase tracking-tight">
+              <p className="text-sm font-black t-head uppercase tracking-tight">
                 Click to upload or drag & drop {side} image
               </p>
-              <p className="text-xs text-slate-600 mt-1 font-medium">
+              <p className="text-xs t-body mt-1 font-medium">
                 JPG, PNG, or WEBP up to 10MB
               </p>
             </div>
 
-            <span className="inline-flex items-center gap-1 px-3 py-1 text-[10px] font-mono font-black uppercase tracking-wider bg-slate-950 text-white">
+            <span className="inline-flex items-center gap-1 px-3 py-1 text-[10px] font-mono font-black uppercase tracking-wider rounded-full bg-[#14213D] text-white">
               High Resolution • Glare Free
             </span>
           </div>
@@ -203,7 +203,7 @@ export default function ImageUploader({
       )}
 
       {displayError && (
-        <p className="flex items-center gap-1.5 text-xs text-[#F70063] font-black pt-1">
+        <p className="flex items-center gap-1.5 text-xs text-[#FCA311] font-black pt-1">
           <AlertCircle className="w-3.5 h-3.5 shrink-0" />
           <span>{displayError}</span>
         </p>

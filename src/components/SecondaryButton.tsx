@@ -25,7 +25,7 @@ export default function SecondaryButton({
   }
 
   // Pure white button with crisp solid blue border - No gradients
-  const baseClasses: string = `group relative inline-flex items-center justify-center gap-2 rounded-xl text-[#2391FF] bg-white hover:bg-slate-50 border-2 border-[#2391FF] hover:border-[#157ee8] hover:text-[#157ee8] transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 font-sans tracking-wide cursor-pointer shadow-sm ${sizeClasses[size]} ${className}`
+  const baseClasses: string = `group relative inline-flex items-center justify-center gap-2 rounded-xl text-[#14213D] bg-white hover:bg-[#003566]/10 border-2 border-[#14213D] hover:border-[#000000] hover:text-[#000000] transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 font-sans tracking-wide cursor-pointer shadow-sm ${sizeClasses[size]} ${className}`
 
   if (to) {
     return (

@@ -43,8 +43,8 @@ export const featuredGradedCards: GradedCardItem[] = [
     serialNumber: '#BAS-982410',
     grade: '10',
     gradeName: 'GEM MINT',
-    gradeBadgeBg: 'bg-[#FFF83F]',
-    gradeBadgeText: 'text-slate-950',
+    gradeBadgeBg: 'bg-[#FCA311]',
+    gradeBadgeText: 'text-[#14213D]',
     subgrades: {
       centering: '10',
       corners: '10',
@@ -52,7 +52,7 @@ export const featuredGradedCards: GradedCardItem[] = [
       surface: '10'
     },
     imageSrc: getCardAsset('charizard.png'),
-    accentColor: '#FFF83F',
+    accentColor: '#FCA311',
     rarity: 'Ultra Rare Holo',
     description: 'Flawless 50/50 centering, razor-sharp factory-cut corners, pristine foil gloss, and zero whitening.'
   },
@@ -67,8 +67,8 @@ export const featuredGradedCards: GradedCardItem[] = [
     serialNumber: '#BAS-739102',
     grade: '10',
     gradeName: 'GEM MINT',
-    gradeBadgeBg: 'bg-[#FFF83F]',
-    gradeBadgeText: 'text-slate-950',
+    gradeBadgeBg: 'bg-[#FCA311]',
+    gradeBadgeText: 'text-[#14213D]',
     subgrades: {
       centering: '9.5',
       corners: '10',
@@ -76,7 +76,7 @@ export const featuredGradedCards: GradedCardItem[] = [
       surface: '10'
     },
     imageSrc: getCardAsset('jordan.png'),
-    accentColor: '#2391FF',
+    accentColor: '#14213D',
     rarity: 'Hall of Fame Rookie',
     description: 'Legendary 1986 Fleer rookie card with immaculate red and blue borders, sharp corners, and deep ink saturation.'
   },
@@ -91,7 +91,7 @@ export const featuredGradedCards: GradedCardItem[] = [
     serialNumber: '#BAS-512944',
     grade: '9.5',
     gradeName: 'MINT+',
-    gradeBadgeBg: 'bg-[#2391FF]',
+    gradeBadgeBg: 'bg-[#14213D]',
     gradeBadgeText: 'text-white',
     subgrades: {
       centering: '9.5',
@@ -100,7 +100,7 @@ export const featuredGradedCards: GradedCardItem[] = [
       surface: '9.5'
     },
     imageSrc: getCardAsset('lotus.png'),
-    accentColor: '#FFF83F',
+    accentColor: '#FCA311',
     rarity: 'Alpha Artifact Mythic',
     description: 'The pinnacle of trading card game lore. Sub-pixel verified borders, rich dark ink pigmentation, and immaculate surface.'
   },
@@ -115,7 +115,7 @@ export const featuredGradedCards: GradedCardItem[] = [
     serialNumber: '#BAS-883190',
     grade: '10',
     gradeName: 'GEM MINT',
-    gradeBadgeBg: 'bg-[#F70063]',
+    gradeBadgeBg: 'bg-[#000000]',
     gradeBadgeText: 'text-white',
     subgrades: {
       centering: '10',
@@ -124,7 +124,7 @@ export const featuredGradedCards: GradedCardItem[] = [
       surface: '9.5'
     },
     imageSrc: getCardAsset('luffy.png'),
-    accentColor: '#F70063',
+    accentColor: '#000000',
     rarity: 'Super Parallel Manga Rare',
     description: 'Hyper-rare modern Japanese card featuring serialized laser-engraved foil background and immaculate surface clarity.'
   }

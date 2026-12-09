@@ -9,16 +9,16 @@ export default {
       colors: {
         // Palette: 2391FF, FFF83F, F70063 + Web-Safe Green 00CC66
         palette: {
-          blue: '#2391FF',
-          yellow: '#FFF83F',
-          crimson: '#F70063',
-          green: '#00CC66',
+          blue: '#14213D',
+          yellow: '#FCA311',
+          crimson: '#000000',
+          green: '#003566',
         },
         brand: {
-          blue: '#2391FF',
-          yellow: '#FFF83F',
-          crimson: '#F70063',
-          green: '#00CC66',
+          blue: '#14213D',
+          yellow: '#FCA311',
+          crimson: '#000000',
+          green: '#003566',
         },
       },
       fontFamily: {

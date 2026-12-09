@@ -14,7 +14,13 @@ const navigationItems: NavigationItem[] = [
   { name: 'Grading Scale', href: '/grading-scale' }
 ]
 
-export default function Navbar(): JSX.Element {
+interface NavbarProps {
+  // "glass" is the frosted bar used on the home page; the default is the solid white bar.
+  tone?: 'default' | 'glass'
+}
+
+export default function Navbar({ tone = 'glass' }: NavbarProps): JSX.Element {
+  const glass: boolean = tone === 'glass'
   const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false)
   const [scrolled, setScrolled] = useState<boolean>(false)
   const location = useLocation()
@@ -46,19 +52,16 @@ export default function Navbar(): JSX.Element {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-200 bg-white ${
-        scrolled
-          ? 'border-b-2 border-slate-950 py-3 shadow-sm'
-          : 'border-b border-slate-200 py-4 sm:py-5'
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-200 ${
+        glass
+          ? `bg-white border-b border-[#003566]/20 ${
+              scrolled ? 'py-3 shadow-[0_14px_30px_-20px_rgba(0,0,0,0.6)]' : 'py-4 sm:py-5'
+            }`
+          : `bg-white ${
+              scrolled ? 'border-b-2 border-black py-3 shadow-sm' : 'border-b border-[#003566]/20 py-4 sm:py-5'
+            }`
       }`}
     >
-      {/* 4-Color Palette Brand Stripe - Solid Colors, Zero Gradients */}
-      <div className="flex h-1.5 w-full absolute top-0 left-0 right-0">
-        <div className="flex-1 bg-[#2391FF]" />
-        <div className="flex-1 bg-[#00CC66]" />
-        <div className="flex-1 bg-[#FFF83F]" />
-        <div className="flex-1 bg-[#F70063]" />
-      </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between">
@@ -80,14 +83,14 @@ export default function Navbar(): JSX.Element {
                     onClick={(): void => handleNavClick(item.href)}
                     className={`py-1 text-sm font-bold transition-colors relative ${
                       isActive
-                        ? 'text-slate-950'
-                        : 'text-slate-600 hover:text-slate-950'
+                        ? 'text-[#14213D]'
+                        : 'text-black/60 hover:text-[#14213D]'
                     }`}
                   >
                     {item.name}
                     {/* Active page underline indicator */}
                     {isActive && (
-                      <span className="absolute -bottom-2 left-0 right-0 h-[3px] bg-slate-950" />
+                      <span className="absolute -bottom-2 left-0 right-0 h-[3px] bg-black" />
                     )}
                   </Link>
                 )
@@ -98,11 +101,15 @@ export default function Navbar(): JSX.Element {
             <div className="flex items-center">
               <Link
                 to="/submit"
-                className={`px-6 py-2.5 border-2 border-slate-950 text-xs font-black uppercase tracking-wider transition-all text-center shadow-sm ${
-                  location.pathname === '/submit'
-                    ? 'bg-slate-950 text-white'
-                    : 'bg-[#FFF83F] text-slate-950 hover:bg-[#eae32f]'
-                }`}
+                className={
+                  glass
+                    ? 'g-btn g-btn-primary !py-2.5 !px-6'
+                    : `px-6 py-2.5 border-2 border-black text-xs font-black uppercase tracking-wider transition-all text-center shadow-sm ${
+                        location.pathname === '/submit'
+                          ? 'bg-black text-white'
+                          : 'bg-[#FCA311] text-[#14213D] hover:bg-[#FCA311]'
+                      }`
+                }
               >
                 Submit Card
               </Link>
@@ -113,7 +120,11 @@ export default function Navbar(): JSX.Element {
           <button
             type="button"
             onClick={(): void => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden p-2 text-slate-950 border-2 border-slate-950 hover:bg-slate-950 hover:text-white transition-colors"
+            className={
+              glass
+                ? 'md:hidden p-2.5 rounded-full g-btn-ghost text-[#14213D]'
+                : 'md:hidden p-2 text-[#14213D] border-2 border-black hover:bg-black hover:text-white transition-colors'
+            }
             aria-label="Toggle navigation menu"
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -123,7 +134,13 @@ export default function Navbar(): JSX.Element {
 
       {/* Mobile Drawer Menu */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-white border-b-2 border-slate-950 px-4 pt-4 pb-6 space-y-3 shadow-lg">
+        <div
+          className={`md:hidden px-4 pt-4 pb-6 space-y-3 ${
+            glass
+              ? 'mt-3 bg-white border-t border-[#003566]/20'
+              : 'bg-white border-b-2 border-black shadow-lg'
+          }`}
+        >
           {navigationItems.map((item: NavigationItem) => {
             const isAnchor: boolean = item.href.startsWith('/#')
             const isActive: boolean = !isAnchor && location.pathname === item.href
@@ -134,8 +151,8 @@ export default function Navbar(): JSX.Element {
                 onClick={(): void => handleNavClick(item.href)}
                 className={`block px-3 py-2 text-sm font-bold transition-colors ${
                   isActive
-                    ? 'text-slate-950 border-l-4 border-slate-950 pl-3'
-                    : 'text-slate-700 hover:text-slate-950'
+                    ? 'text-[#14213D] border-l-4 border-black pl-3'
+                    : 'text-black/60 hover:text-[#14213D]'
                 }`}
               >
                 {item.name}
@@ -143,14 +160,18 @@ export default function Navbar(): JSX.Element {
             )
           })}
 
-          <div className="pt-3 border-t border-slate-200">
+          <div className="pt-3 border-t border-[#003566]/20">
             <Link
               to="/submit"
-              className={`block w-full text-center py-2.5 border-2 border-slate-950 text-xs font-black uppercase tracking-wider transition-colors ${
-                location.pathname === '/submit'
-                  ? 'bg-slate-950 text-white'
-                  : 'bg-[#FFF83F] text-slate-950 hover:bg-[#eae32f]'
-              }`}
+              className={
+                glass
+                  ? 'g-btn g-btn-primary w-full !py-3'
+                  : `block w-full text-center py-2.5 border-2 border-black text-xs font-black uppercase tracking-wider transition-colors ${
+                      location.pathname === '/submit'
+                        ? 'bg-black text-white'
+                        : 'bg-[#FCA311] text-[#14213D] hover:bg-[#FCA311]'
+                    }`
+              }
             >
               Submit Card
             </Link>

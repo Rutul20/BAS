@@ -7,7 +7,7 @@
 /* Base styles - White theme */
 @layer base {
   body {
-    @apply bg-white text-slate-900 antialiased;
+    @apply bg-white text-[#14213D] antialiased;
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -55,36 +55,283 @@ html {
 }
 
 ::-webkit-scrollbar-track {
-  background: #F1F5F9;
+  background: #003566;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #2391FF;
+  background: #14213D;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #177de6;
+  background: #000000;
 }
 
 /* Solid Grade Badge Styles - Zero Gradients */
 .grade-badge-10 {
-  @apply bg-[#FFF83F] text-slate-950 font-black border-2 border-slate-950;
+  @apply bg-[#FCA311] text-[#14213D] font-black border-2 border-black;
 }
 
 .grade-badge-9 {
-  @apply bg-[#2391FF] text-white font-black;
+  @apply bg-[#14213D] text-white font-black;
 }
 
 .grade-badge-8 {
-  @apply bg-[#FFF83F] text-slate-950 font-black border border-slate-300;
+  @apply bg-[#FCA311] text-[#14213D] font-black border border-[#003566]/20;
 }
 
 .grade-badge-7 {
-  @apply bg-[#2391FF] text-white font-bold;
+  @apply bg-[#14213D] text-white font-bold;
 }
 
 /* Card styles - White theme */
 .premium-card {
-  @apply bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-md hover:border-[#2391FF] transition-all duration-200;
+  @apply bg-white rounded-2xl border border-[#003566]/20 shadow-sm hover:shadow-md hover:border-[#14213D] transition-all duration-200;
+}
+
+/* Glass slab: the HTML counterpart of the WebGL card case.
+   A clear frosted shell with a visible thickness edge that tilts toward the cursor. */
+.glass-slab {
+  --rx: 0deg;
+  --ry: 0deg;
+  --sx: 50%;
+  --sy: 0%;
+  position: relative;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.5);
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
+  -webkit-backdrop-filter: blur(22px) saturate(170%);
+  backdrop-filter: blur(22px) saturate(170%);
+  box-shadow:
+    0 30px 60px -24px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 #ffffff;
+  transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform 0.25s ease-out;
+}
+
+/* Highlight that follows the cursor across the case */
+.glass-slab::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(circle at var(--sx) var(--sy), rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0) 46%);
+  opacity: 0;
+  transition: opacity 0.25s ease-out;
+}
+
+.glass-slab:hover::after {
+  opacity: 1;
+}
+
+.glass-float {
+  animation: glassFloat 6s ease-in-out infinite;
+}
+
+@keyframes glassFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glass-float { animation: none; }
+  .glass-slab { transition: none; }
+}
+
+/* Light glass system (home page). One language everywhere: frosted white panels,
+   soft blue-tinted shadows, rounded corners, pill buttons. No hard borders or offset shadows. */
+.g-card {
+  background: rgba(255, 255, 255, 0.5);
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
+  border-radius: 22px;
+  -webkit-backdrop-filter: blur(22px) saturate(170%);
+  backdrop-filter: blur(22px) saturate(170%);
+  box-shadow:
+    0 30px 60px -24px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 #ffffff;
+}
+
+.g-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.95rem 1.75rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: transform 0.2s ease-out, background-color 0.2s ease-out, box-shadow 0.2s ease-out;
+}
+
+.g-btn:hover {
+  transform: translateY(-2px);
+}
+
+.g-btn-primary {
+  background: #14213D;
+  color: #ffffff;
+  box-shadow: 0 16px 30px -14px rgba(0, 0, 0, 0.65);
+}
+
+.g-btn-primary:hover {
+  background: #000000;
+}
+
+.g-btn-ghost {
+  background: rgba(255, 255, 255, 0.55);
+  color: #14213D;
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  backdrop-filter: blur(16px) saturate(160%);
+  box-shadow: 0 14px 28px -18px rgba(0, 0, 0, 0.55), inset 0 1px 0 #ffffff;
+}
+
+.g-btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.8);
+}
+
+.g-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.7rem 1.1rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.55);
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  backdrop-filter: blur(16px) saturate(160%);
+  box-shadow: 0 12px 24px -16px rgba(0, 0, 0, 0.5), inset 0 1px 0 #ffffff;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #14213D;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .g-btn { transition: none; }
+  .g-btn:hover { transform: none; }
+}
+
+/* Flat backdrop, shared by every page: one solid colour at a time, no gradients */
+.g-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background-color: #14213D;
+}
+
+.g-input {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.7);
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.12), 0 8px 18px -14px rgba(0, 0, 0, 0.5);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #14213D;
+  transition: border-color 0.15s ease-out, box-shadow 0.15s ease-out, background-color 0.15s ease-out;
+}
+
+.g-input::placeholder {
+  color: #FFFFFF;
+}
+
+.g-input:focus {
+  outline: none;
+  background: #ffffff;
+  border-color: #14213D;
+  box-shadow: 0 0 0 4px rgba(252, 163, 17, 0.18);
+}
+
+/* ---------------------------------------------------------------------------
+   Palette: #FCA311, #000000, #FFFFFF, #14213D, #003566.
+   Sections on navy or black carry data-tone="dark"; cards are always white, so
+   they reset the tone for whatever sits inside them. #FCA311 is the one accent. No other colours are used.
+   --------------------------------------------------------------------------- */
+:root,
+.g-card,
+.glass-slab {
+  --head: #14213d;
+  --body: rgba(0, 0, 0, 0.68);
+  --btn-bg: #14213d;
+  --btn-fg: #ffffff;
+  --btn-hover: #000000;
+  --ghost-bg: #ffffff;
+  --ghost-fg: #14213d;
+  --ghost-border: rgba(0, 53, 102, 0.3);
+  --ghost-hover: rgba(0, 53, 102, 0.1);
+}
+
+[data-tone='dark'] {
+  --head: #ffffff;
+  --body: rgba(255, 255, 255, 0.82);
+  --btn-bg: #fca311;
+  --btn-fg: #000000;
+  --btn-hover: #ffffff;
+  --ghost-bg: transparent;
+  --ghost-fg: #ffffff;
+  --ghost-border: rgba(255, 255, 255, 0.55);
+  --ghost-hover: rgba(255, 255, 255, 0.12);
+}
+
+.t-head { color: var(--head); }
+.t-body { color: var(--body); }
+
+.g-backdrop { background-color: #14213d; }
+
+.g-card,
+.glass-slab {
+  background: #ffffff;
+  border: 1px solid rgba(0, 53, 102, 0.2);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: 0 30px 60px -28px rgba(0, 0, 0, 0.55);
+  color: #14213d;
+}
+
+.g-btn-primary {
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  box-shadow: 0 16px 30px -16px rgba(0, 0, 0, 0.6);
+}
+
+.g-btn-primary:hover { background: var(--btn-hover); }
+
+.g-btn-ghost {
+  background: var(--ghost-bg);
+  color: var(--ghost-fg);
+  border: 1.5px solid var(--ghost-border);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: none;
+}
+
+.g-btn-ghost:hover { background: var(--ghost-hover); }
+
+.g-chip {
+  background: #ffffff;
+  border: 1px solid rgba(0, 53, 102, 0.2);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: 0 12px 24px -18px rgba(0, 0, 0, 0.6);
+  color: #14213d;
+}
+
+.g-input {
+  background: #ffffff;
+  border: 1.5px solid rgba(0, 53, 102, 0.2);
+  box-shadow: none;
+  color: #14213d;
+}
+
+.g-input::placeholder { color: rgba(0, 0, 0, 0.4); }
+
+.g-input:focus {
+  border-color: #14213d;
+  box-shadow: 0 0 0 4px rgba(20, 33, 61, 0.15);
 }

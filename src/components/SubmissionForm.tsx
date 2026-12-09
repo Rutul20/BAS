@@ -222,14 +222,14 @@ export default function SubmissionForm(): JSX.Element {
   if (isSubmitted) {
     return (
       <div className="max-w-2xl mx-auto py-8 text-left space-y-6">
-        <div className="pb-6 border-b-2 border-slate-950">
-          <div className="w-12 h-12 bg-slate-950 text-white flex items-center justify-center mb-4">
+        <div className="pb-6 border-b border-black/10">
+          <div className="w-12 h-12 rounded-full bg-[#FCA311] text-black flex items-center justify-center mb-4">
             <FileCheck2 className="w-6 h-6" />
           </div>
-          <h2 className="text-3xl font-black text-slate-950 tracking-tight">
+          <h2 className="text-3xl font-black t-head tracking-tight">
             Intake Request Prepared
           </h2>
-          <p className="text-slate-600 text-sm mt-1">
+          <p className="t-body text-sm mt-1">
             Choose how you would like to transmit your card details to our intake team:
           </p>
         </div>
@@ -238,7 +238,7 @@ export default function SubmissionForm(): JSX.Element {
           <button
             type="button"
             onClick={openMailto}
-            className="flex items-center justify-center gap-2 p-4 border-2 border-slate-950 bg-white hover:bg-slate-950 hover:text-white text-xs font-black uppercase tracking-wider text-slate-950 transition-colors cursor-pointer"
+            className="g-btn g-btn-ghost cursor-pointer"
           >
             <Mail className="w-4 h-4" />
             <span>Open Email Draft</span>
@@ -247,16 +247,16 @@ export default function SubmissionForm(): JSX.Element {
           <button
             type="button"
             onClick={openWhatsApp}
-            className="flex items-center justify-center gap-2 p-4 border-2 border-slate-950 bg-[#00CC66] hover:bg-[#00b359] text-xs font-black uppercase tracking-wider text-slate-950 transition-colors cursor-pointer shadow-sm"
+            className="g-btn g-btn-primary cursor-pointer"
           >
             <MessageSquare className="w-4 h-4" />
             <span>Send via WhatsApp</span>
           </button>
         </div>
 
-        <div className="p-5 bg-white border-2 border-slate-950 text-xs text-slate-700 space-y-2">
-          <div className="flex items-center gap-2 font-black text-slate-950 uppercase tracking-wider">
-            <ShieldCheck className="w-4 h-4 text-[#2391FF]" />
+        <div className="p-5 rounded-2xl bg-[#003566]/10 border border-[#003566]/20 text-xs t-body space-y-2">
+          <div className="flex items-center gap-2 font-black t-head uppercase tracking-wider">
+            <ShieldCheck className="w-4 h-4 text-[#14213D]" />
             <span>Next Steps:</span>
           </div>
           <ol className="list-decimal list-inside space-y-1">
@@ -267,28 +267,28 @@ export default function SubmissionForm(): JSX.Element {
 
         <div className="space-y-2">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-black uppercase tracking-wider text-slate-950">
+            <span className="text-xs font-black uppercase tracking-wider t-head">
               Formatted Summary
             </span>
             <button
               type="button"
               onClick={copySummary}
-              className="inline-flex items-center gap-1.5 text-xs text-[#2391FF] hover:underline font-black cursor-pointer"
+              className="inline-flex items-center gap-1.5 text-xs text-[#14213D] hover:underline font-black cursor-pointer"
             >
-              {copied ? <Check className="w-3.5 h-3.5 text-[#00CC66]" /> : <Copy className="w-3.5 h-3.5" />}
+              {copied ? <Check className="w-3.5 h-3.5 text-white/80" /> : <Copy className="w-3.5 h-3.5" />}
               <span>{copied ? 'Copied!' : 'Copy Summary'}</span>
             </button>
           </div>
-          <pre className="p-4 bg-white border-2 border-slate-950 text-xs font-mono text-slate-800 overflow-x-auto whitespace-pre-wrap leading-relaxed max-h-48 overflow-y-auto">
+          <pre className="p-4 rounded-2xl bg-[#003566]/10 border border-[#003566]/20 text-xs font-mono t-head overflow-x-auto whitespace-pre-wrap leading-relaxed max-h-48 overflow-y-auto">
             {buildSubmissionText()}
           </pre>
         </div>
 
-        <div className="pt-4 border-t-2 border-slate-950">
+        <div className="pt-4 border-t border-black/10">
           <button
             type="button"
             onClick={handleReset}
-            className="text-xs font-black uppercase tracking-wider text-[#2391FF] hover:underline cursor-pointer"
+            className="text-xs font-black uppercase tracking-wider text-[#14213D] hover:underline cursor-pointer"
           >
             ← Submit Another Card
           </button>
@@ -301,18 +301,18 @@ export default function SubmissionForm(): JSX.Element {
     <form onSubmit={handleSubmit} className="max-w-3xl mx-auto space-y-12 text-left">
       {/* 1. Collector Details */}
       <div className="space-y-6">
-        <div className="pb-3 border-b-2 border-slate-950 flex items-center gap-3">
-          <span className="w-7 h-7 flex items-center justify-center text-xs font-black bg-slate-950 text-white shrink-0">1</span>
+        <div className="pb-3 border-b border-black/10 flex items-center gap-3">
+          <span className="w-7 h-7 flex items-center justify-center rounded-full text-xs font-black bg-[#14213D] text-white shrink-0">1</span>
           <div>
-            <h3 className="text-xl font-black text-slate-950 tracking-tight">Collector Contact Information</h3>
-            <p className="text-xs text-slate-500">Used strictly to communicate submission evaluation and shipping</p>
+            <h3 className="text-xl font-black t-head tracking-tight">Collector Contact Information</h3>
+            <p className="text-xs t-body">Used strictly to communicate submission evaluation and shipping</p>
           </div>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
           <div>
-            <label className="block text-xs font-black uppercase tracking-wider text-slate-950 mb-2">
-              Full Name <span className="text-[#F70063]">*</span>
+            <label className="block text-xs font-black uppercase tracking-wider t-head mb-2">
+              Full Name <span className="text-[#FCA311]">*</span>
             </label>
             <input
               type="text"
@@ -320,16 +320,16 @@ export default function SubmissionForm(): JSX.Element {
               value={formData.fullName}
               onChange={handleInputChange}
               placeholder="e.g. Johnathan Vance"
-              className="w-full px-4 py-3 bg-white border-2 border-slate-950 text-sm font-medium text-slate-950 placeholder-slate-400 focus:outline-none focus:border-[#2391FF] transition-colors"
+              className="g-input"
             />
             {errors.fullName && (
-              <p className="text-xs text-[#F70063] font-black mt-1.5">{errors.fullName}</p>
+              <p className="text-xs text-[#FCA311] font-black mt-1.5">{errors.fullName}</p>
             )}
           </div>
 
           <div>
-            <label className="block text-xs font-black uppercase tracking-wider text-slate-950 mb-2">
-              Email Address <span className="text-[#F70063]">*</span>
+            <label className="block text-xs font-black uppercase tracking-wider t-head mb-2">
+              Email Address <span className="text-[#FCA311]">*</span>
             </label>
             <input
               type="email"
@@ -337,16 +337,16 @@ export default function SubmissionForm(): JSX.Element {
               value={formData.email}
               onChange={handleInputChange}
               placeholder="e.g. collector@example.com"
-              className="w-full px-4 py-3 bg-white border-2 border-slate-950 text-sm font-medium text-slate-950 placeholder-slate-400 focus:outline-none focus:border-[#2391FF] transition-colors"
+              className="g-input"
             />
             {errors.email && (
-              <p className="text-xs text-[#F70063] font-black mt-1.5">{errors.email}</p>
+              <p className="text-xs text-[#FCA311] font-black mt-1.5">{errors.email}</p>
             )}
           </div>
 
           <div>
-            <label className="block text-xs font-black uppercase tracking-wider text-slate-950 mb-2">
-              Phone / WhatsApp <span className="text-[#F70063]">*</span>
+            <label className="block text-xs font-black uppercase tracking-wider t-head mb-2">
+              Phone / WhatsApp <span className="text-[#FCA311]">*</span>
             </label>
             <input
               type="tel"
@@ -354,16 +354,16 @@ export default function SubmissionForm(): JSX.Element {
               value={formData.phone}
               onChange={handleInputChange}
               placeholder="e.g. +1 (555) 234-5678"
-              className="w-full px-4 py-3 bg-white border-2 border-slate-950 text-sm font-medium text-slate-950 placeholder-slate-400 focus:outline-none focus:border-[#2391FF] transition-colors"
+              className="g-input"
             />
             {errors.phone && (
-              <p className="text-xs text-[#F70063] font-black mt-1.5">{errors.phone}</p>
+              <p className="text-xs text-[#FCA311] font-black mt-1.5">{errors.phone}</p>
             )}
           </div>
 
           <div>
-            <label className="block text-xs font-black uppercase tracking-wider text-slate-950 mb-2">
-              City / Location <span className="text-[#F70063]">*</span>
+            <label className="block text-xs font-black uppercase tracking-wider t-head mb-2">
+              City / Location <span className="text-[#FCA311]">*</span>
             </label>
             <input
               type="text"
@@ -371,10 +371,10 @@ export default function SubmissionForm(): JSX.Element {
               value={formData.city}
               onChange={handleInputChange}
               placeholder="e.g. Chicago, USA"
-              className="w-full px-4 py-3 bg-white border-2 border-slate-950 text-sm font-medium text-slate-950 placeholder-slate-400 focus:outline-none focus:border-[#2391FF] transition-colors"
+              className="g-input"
             />
             {errors.city && (
-              <p className="text-xs text-[#F70063] font-black mt-1.5">{errors.city}</p>
+              <p className="text-xs text-[#FCA311] font-black mt-1.5">{errors.city}</p>
             )}
           </div>
         </div>
@@ -382,11 +382,11 @@ export default function SubmissionForm(): JSX.Element {
 
       {/* 2. Card Details */}
       <div className="space-y-6">
-        <div className="pb-3 border-b-2 border-slate-950 flex items-center gap-3">
-          <span className="w-7 h-7 flex items-center justify-center text-xs font-black bg-slate-950 text-white shrink-0">2</span>
+        <div className="pb-3 border-b border-black/10 flex items-center gap-3">
+          <span className="w-7 h-7 flex items-center justify-center rounded-full text-xs font-black bg-[#14213D] text-white shrink-0">2</span>
           <div>
-            <h3 className="text-xl font-black text-slate-950 tracking-tight">Card Specifications</h3>
-            <p className="text-xs text-slate-500">Provide the details of the card you wish to grade</p>
+            <h3 className="text-xl font-black t-head tracking-tight">Card Specifications</h3>
+            <p className="text-xs t-body">Provide the details of the card you wish to grade</p>
           </div>
         </div>
 
@@ -394,9 +394,9 @@ export default function SubmissionForm(): JSX.Element {
           <div className="sm:col-span-2 relative" ref={categoryDropdownRef}>
             <label
               id="category-label"
-              className="block text-xs font-black uppercase tracking-wider text-slate-950 mb-2"
+              className="block text-xs font-black uppercase tracking-wider t-head mb-2"
             >
-              Collectible Category <span className="text-[#F70063]">*</span>
+              Collectible Category <span className="text-[#FCA311]">*</span>
             </label>
 
             {/* Custom Bauhaus-Themed Dropdown Trigger */}
@@ -407,15 +407,13 @@ export default function SubmissionForm(): JSX.Element {
               aria-expanded={categoryDropdownOpen}
               aria-labelledby="category-label"
               onClick={(): void => setCategoryDropdownOpen(!categoryDropdownOpen)}
-              className={`w-full px-4 py-3 bg-white border-2 text-sm font-bold text-slate-950 flex items-center justify-between cursor-pointer transition-colors text-left ${
-                categoryDropdownOpen
-                  ? 'border-[#2391FF]'
-                  : 'border-slate-950 hover:border-slate-800'
+              className={`g-input !font-bold flex items-center justify-between cursor-pointer text-left ${
+                categoryDropdownOpen ? '!border-[#14213D] !bg-white' : ''
               }`}
             >
               <span className="truncate">{formData.category}</span>
               <ChevronDown
-                className={`w-4 h-4 stroke-[2.5] text-slate-950 shrink-0 ml-3 transition-transform duration-200 ${
+                className={`w-4 h-4 stroke-[2.5] t-head shrink-0 ml-3 transition-transform duration-200 ${
                   categoryDropdownOpen ? 'rotate-180' : ''
                 }`}
                 aria-hidden="true"
@@ -427,7 +425,7 @@ export default function SubmissionForm(): JSX.Element {
               <div
                 role="listbox"
                 aria-labelledby="category-label"
-                className="absolute top-full left-0 right-0 mt-1.5 z-50 bg-white border-2 border-slate-950 shadow-[4px_4px_0px_0px_#020617] py-1 max-h-64 overflow-y-auto divide-y divide-slate-100"
+                className="absolute top-full left-0 right-0 mt-2 z-50 rounded-2xl bg-white border border-[#003566]/20 shadow-[0_30px_60px_-24px_rgba(0,0,0,0.6)] p-1.5 max-h-64 overflow-y-auto"
               >
                 {cardCategories.map((cat: { id: string; name: string }) => {
                   const isSelected: boolean = formData.category === cat.name
@@ -438,15 +436,15 @@ export default function SubmissionForm(): JSX.Element {
                       role="option"
                       aria-selected={isSelected}
                       onClick={(): void => handleSelectCategory(cat.name)}
-                      className={`w-full px-4 py-3 text-sm flex items-center justify-between text-left cursor-pointer transition-colors ${
+                      className={`w-full px-4 py-2.5 rounded-xl text-sm flex items-center justify-between text-left cursor-pointer transition-colors ${
                         isSelected
-                          ? 'bg-slate-950 text-white font-black'
-                          : 'font-bold text-slate-900 hover:bg-[#FFF83F] hover:text-slate-950'
+                          ? 'bg-[#14213D] text-white font-black'
+                          : 'font-bold t-head hover:bg-[#003566]/10'
                       }`}
                     >
                       <span className="truncate">{cat.name}</span>
                       {isSelected && (
-                        <Check className="w-4 h-4 stroke-[3] text-[#FFF83F] shrink-0 ml-2" />
+                        <Check className="w-4 h-4 stroke-[3] text-[#FCA311] shrink-0 ml-2" />
                       )}
                     </button>
                   )
@@ -455,13 +453,13 @@ export default function SubmissionForm(): JSX.Element {
             )}
 
             {errors.category && (
-              <p className="text-xs text-[#F70063] font-black mt-1.5">{errors.category}</p>
+              <p className="text-xs text-[#FCA311] font-black mt-1.5">{errors.category}</p>
             )}
           </div>
 
           <div>
-            <label className="block text-xs font-black uppercase tracking-wider text-slate-950 mb-2">
-              Card Name / Title <span className="text-[#F70063]">*</span>
+            <label className="block text-xs font-black uppercase tracking-wider t-head mb-2">
+              Card Name / Title <span className="text-[#FCA311]">*</span>
             </label>
             <input
               type="text"
@@ -469,15 +467,15 @@ export default function SubmissionForm(): JSX.Element {
               value={formData.cardName}
               onChange={handleInputChange}
               placeholder="e.g. Charizard Holographic #4"
-              className="w-full px-4 py-3 bg-white border-2 border-slate-950 text-sm font-medium text-slate-950 placeholder-slate-400 focus:outline-none focus:border-[#2391FF] transition-colors"
+              className="g-input"
             />
             {errors.cardName && (
-              <p className="text-xs text-[#F70063] font-black mt-1.5">{errors.cardName}</p>
+              <p className="text-xs text-[#FCA311] font-black mt-1.5">{errors.cardName}</p>
             )}
           </div>
 
           <div>
-            <label className="block text-xs font-black uppercase tracking-wider text-slate-950 mb-2">
+            <label className="block text-xs font-black uppercase tracking-wider t-head mb-2">
               Player / Character
             </label>
             <input
@@ -486,12 +484,12 @@ export default function SubmissionForm(): JSX.Element {
               value={formData.playerOrCharacter}
               onChange={handleInputChange}
               placeholder="e.g. Charizard / Michael Jordan"
-              className="w-full px-4 py-3 bg-white border-2 border-slate-950 text-sm font-medium text-slate-950 placeholder-slate-400 focus:outline-none focus:border-[#2391FF] transition-colors"
+              className="g-input"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-black uppercase tracking-wider text-slate-950 mb-2">
+            <label className="block text-xs font-black uppercase tracking-wider t-head mb-2">
               Set / Series Name
             </label>
             <input
@@ -500,12 +498,12 @@ export default function SubmissionForm(): JSX.Element {
               value={formData.setOrSeries}
               onChange={handleInputChange}
               placeholder="e.g. Base Set 1st Edition / Fleer"
-              className="w-full px-4 py-3 bg-white border-2 border-slate-950 text-sm font-medium text-slate-950 placeholder-slate-400 focus:outline-none focus:border-[#2391FF] transition-colors"
+              className="g-input"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-black uppercase tracking-wider text-slate-950 mb-2">
+            <label className="block text-xs font-black uppercase tracking-wider t-head mb-2">
               Release Year
             </label>
             <input
@@ -514,12 +512,12 @@ export default function SubmissionForm(): JSX.Element {
               value={formData.year}
               onChange={handleInputChange}
               placeholder="e.g. 1999"
-              className="w-full px-4 py-3 bg-white border-2 border-slate-950 text-sm font-medium text-slate-950 placeholder-slate-400 focus:outline-none focus:border-[#2391FF] transition-colors"
+              className="g-input"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-black uppercase tracking-wider text-slate-950 mb-2">
+            <label className="block text-xs font-black uppercase tracking-wider t-head mb-2">
               Quantity
             </label>
             <input
@@ -528,12 +526,12 @@ export default function SubmissionForm(): JSX.Element {
               min="1"
               value={formData.quantity}
               onChange={handleInputChange}
-              className="w-full px-4 py-3 bg-white border-2 border-slate-950 text-sm font-medium text-slate-950 focus:outline-none focus:border-[#2391FF] transition-colors"
+              className="g-input"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-black uppercase tracking-wider text-slate-950 mb-2">
+            <label className="block text-xs font-black uppercase tracking-wider t-head mb-2">
               Estimated / Declared Value
             </label>
             <input
@@ -542,12 +540,12 @@ export default function SubmissionForm(): JSX.Element {
               value={formData.declaredValue}
               onChange={handleInputChange}
               placeholder="e.g. $1,200"
-              className="w-full px-4 py-3 bg-white border-2 border-slate-950 text-sm font-medium text-slate-950 placeholder-slate-400 focus:outline-none focus:border-[#2391FF] transition-colors"
+              className="g-input"
             />
           </div>
 
           <div className="sm:col-span-2">
-            <label className="block text-xs font-black uppercase tracking-wider text-slate-950 mb-2">
+            <label className="block text-xs font-black uppercase tracking-wider t-head mb-2">
               Notes / Inquiries
             </label>
             <textarea
@@ -556,7 +554,7 @@ export default function SubmissionForm(): JSX.Element {
               value={formData.additionalNotes}
               onChange={handleInputChange}
               placeholder="Special variants, condition concerns, etc."
-              className="w-full px-4 py-3 bg-white border-2 border-slate-950 text-sm font-medium text-slate-950 placeholder-slate-400 focus:outline-none focus:border-[#2391FF] transition-colors resize-none"
+              className="g-input resize-none"
             />
           </div>
         </div>
@@ -564,11 +562,11 @@ export default function SubmissionForm(): JSX.Element {
 
       {/* 3. Card Photos Upload */}
       <div className="space-y-4">
-        <div className="pb-3 border-b-2 border-slate-950 flex items-center gap-3">
-          <span className="w-7 h-7 flex items-center justify-center text-xs font-black bg-slate-950 text-white shrink-0">3</span>
+        <div className="pb-3 border-b border-black/10 flex items-center gap-3">
+          <span className="w-7 h-7 flex items-center justify-center rounded-full text-xs font-black bg-[#14213D] text-white shrink-0">3</span>
           <div>
-            <h3 className="text-xl font-black text-slate-950 tracking-tight">Card Photographs</h3>
-            <p className="text-xs text-slate-500">Upload front and back photos for condition evaluation</p>
+            <h3 className="text-xl font-black t-head tracking-tight">Card Photographs</h3>
+            <p className="text-xs t-body">Upload front and back photos for condition evaluation</p>
           </div>
         </div>
 
@@ -614,29 +612,29 @@ export default function SubmissionForm(): JSX.Element {
       </div>
 
       {/* 4. Disclaimer & Submit */}
-      <div className="pt-6 border-t-2 border-slate-950 space-y-5">
+      <div className="pt-6 border-t border-black/10 space-y-5">
         <label className="flex items-start gap-3 cursor-pointer">
           <input
             type="checkbox"
             name="consent"
             checked={formData.consent}
             onChange={handleInputChange}
-            className="w-5 h-5 mt-0.5 border-2 border-slate-950 text-slate-950 focus:ring-0 cursor-pointer shrink-0 rounded-none"
+            className="w-5 h-5 mt-0.5 rounded-md accent-[#14213D] cursor-pointer shrink-0"
           />
-          <span className="text-xs text-slate-700 leading-relaxed font-medium">
+          <span className="text-xs t-body leading-relaxed font-medium">
             I confirm that submitting images is an initial pre-screening request. Official grades are issued exclusively following hands-on laboratory inspection.
           </span>
         </label>
         {errors.consent && (
-          <p className="text-xs text-[#F70063] font-black">{errors.consent}</p>
+          <p className="text-xs text-[#FCA311] font-black">{errors.consent}</p>
         )}
 
         <div className="pt-2">
           <button
             type="submit"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-10 py-4 bg-[#FFF83F] border-2 border-slate-950 text-xs font-black uppercase tracking-wider text-slate-950 hover:bg-[#eae32f] transition-all shadow-sm cursor-pointer"
+            className="g-btn g-btn-primary w-full sm:w-auto !px-10 cursor-pointer"
           >
-            <Send className="w-4 h-4 text-slate-950" />
+            <Send className="w-4 h-4 t-head" />
             <span>Submit Card for Grading</span>
           </button>
         </div>
