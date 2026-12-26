@@ -1,6 +1,6 @@
 # BAS Grading Authority
 
-An authoritative, modern grotesque collectible trading card grading and authentication platform. Built with React 18, TypeScript, Tailwind CSS, and Vite.
+Website for BAS, a trading card grading service. Visitors call or email for a quote; there is no submission form. Built with React 18, TypeScript, Tailwind CSS, and Vite.
 
 ## 🚀 Live Demo & Deployment
 
@@ -14,7 +14,7 @@ This project is configured for **automatic continuous deployment to GitHub Pages
 ## 🛠️ Tech Stack
 
 - **Framework**: React 18 with TypeScript (Strict typing enabled)
-- **Styling**: Tailwind CSS (Bauhaus / Modernist high-contrast design)
+- **Styling**: Tailwind CSS plus `src/index.css`
 - **Routing**: React Router 6 with SPA routing and automatic sub-path handling
 - **Icons**: Lucide React
 - **Build Tool**: Vite 5
@@ -22,16 +22,12 @@ This project is configured for **automatic continuous deployment to GitHub Pages
 
 ---
 
-## 🎨 Design System
+## Design
 
-- **Pure High-Contrast Theme**: Pure white background `#FFFFFF` with architectural `#020617` solid borders.
-- **4 Solid Primary Brand Colors** (Zero gradients):
-  - 🔵 **Azure Blue (`#2391FF`)**: Optical Centering
-  - 🟢 **Emerald Green (`#00CC66`)**: Edge Integrity
-  - 🟡 **Lemon Yellow (`#FFF83F`)**: Surface Gloss
-  - 🔴 **Rose Pink (`#F70063`)**: Corner Sharpness
-- **Typography**: `Plus Jakarta Sans` (Weights 800 & 900) for bold modern grotesque headers and `JetBrains Mono` for certified serials and grades.
-- **Architectural Slabs**: Sharp 90° square-edged encapsulation cases with certified subgrades.
+- **Color**: the picked card sets four colors for the whole site. They live with each card in `src/data/cards.ts`.
+- **Slabs**: drawn in CSS 3D (`src/components/Slab.tsx` and the Slab part of `src/index.css`).
+- **Type**: Anton for headings, Figtree for text.
+- **Contact details**: `src/data/contact.ts`. The GitHub Pages deploy fails until the placeholders there are replaced.
 
 ---
 

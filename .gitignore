@@ -30,3 +30,7 @@ dist/
 build/
 node_modules/
 *.tsbuildinfo
+
+# Local secrets
+.env
+.env.*
