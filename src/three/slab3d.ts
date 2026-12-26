@@ -6,6 +6,7 @@ import {
   AddEquation,
   CanvasTexture,
   CustomBlending,
+  DoubleSide,
   EquirectangularReflectionMapping,
   ExtrudeGeometry,
   Group,
@@ -25,7 +26,7 @@ import {
   ZeroFactor,
   type Material
 } from 'three'
-import { ART, LABEL, paintBack, paintLabel, paintStrip, slabFonts, SLAB_W, STRIP, WELL } from '../components/slabFaces'
+import { ART, LABEL, paintCardBack, paintLabel, paintLabelBack, paintStrip, slabFonts, SLAB_W, STRIP, WELL } from '../components/slabFaces'
 import { type ShowcaseCard } from '../data/cards'
 
 export interface SlabView {
@@ -165,7 +166,8 @@ export function createSlab3d(canvas: HTMLCanvasElement, onChange: () => void): S
   if (!studioArt) return null
   const labelArt: HTMLCanvasElement = document.createElement('canvas')
   const stripArt: HTMLCanvasElement = document.createElement('canvas')
-  const backArt: HTMLCanvasElement = document.createElement('canvas')
+  const cardBackArt: HTMLCanvasElement = document.createElement('canvas')
+  const labelBackArt: HTMLCanvasElement = document.createElement('canvas')
 
   const scene = new Scene()
   const camera = new PerspectiveCamera()
@@ -220,13 +222,12 @@ export function createSlab3d(canvas: HTMLCanvasElement, onChange: () => void): S
 
   const plate: Mesh = frost(0.985, H - 0.015, 0.037, 0x626c7e, 0.5) // the smoky grey body of the case
   plate.renderOrder = 2
+  ;(plate.material as MeshBasicMaterial).side = DoubleSide // the back of the case is clear, so the smoke shows from behind too
   const wellAt = place(WELL)
   const well: Mesh = frost(wellAt.w, wellAt.h, 0.034, 0xffffff, 0.38) // the frosted recess the card sits in
   well.renderOrder = 3
   well.position.y = wellAt.y
 
-  const [backFace, backTex] = printed(backArt, 1, H, 0.04)
-  backFace.rotation.y = Math.PI // seen only from behind
 
   const artAt = place(ART)
   const artShape: ShapeGeometry = panel(artAt.w, artAt.h, 0.019)
@@ -251,8 +252,22 @@ export function createSlab3d(canvas: HTMLCanvasElement, onChange: () => void): S
   strip.renderOrder = 6
   strip.position.y = stripAt.y // moves with the label: both are the printed layer
 
+  // Seen from behind through the clear back: the reverse of the card, the label and the strip.
+  // They face backwards, so the front never shows them, and sit just behind the smoky plate.
+  const reverse = (art: HTMLCanvasElement, at: { w: number; h: number; y: number }, r: number): [Mesh, CanvasTexture] => {
+    const [mesh, tex] = printed(art, at.w, at.h, r)
+    mesh.rotation.y = Math.PI
+    mesh.position.y = at.y
+    mesh.renderOrder = 7
+    return [mesh, tex]
+  }
+  const [cardBack, cardBackTex] = reverse(cardBackArt, artAt, 0.019)
+  const [labelBack, labelBackTex] = reverse(labelBackArt, labelAt, 0.034)
+  const [stripBack] = reverse(stripArt, stripAt, 0.0375)
+  ;(stripBack.material as MeshBasicMaterial).map = stripTex
+
   const body = new Group() // lifted so the slab can turn about its bottom edge
-  body.add(back, backFace, plate, well, art, foil, label, strip, front)
+  body.add(back, plate, well, art, foil, label, strip, cardBack, labelBack, stripBack, front)
   const slab = new Group()
   slab.rotation.order = 'YXZ'
   slab.add(body)
@@ -266,8 +281,9 @@ export function createSlab3d(canvas: HTMLCanvasElement, onChange: () => void): S
     if (!current) return
     paintLabel(labelArt, current, PRINT)
     paintStrip(stripArt, current, PRINT)
-    paintBack(backArt, current, PRINT)
-    labelTex.needsUpdate = stripTex.needsUpdate = backTex.needsUpdate = true
+    paintCardBack(cardBackArt, current, PRINT)
+    paintLabelBack(labelBackArt, current, PRINT)
+    labelTex.needsUpdate = stripTex.needsUpdate = cardBackTex.needsUpdate = labelBackTex.needsUpdate = true
     onChange()
   }
   // The label uses the site's fonts, which may arrive after the first paint
@@ -323,7 +339,8 @@ export function createSlab3d(canvas: HTMLCanvasElement, onChange: () => void): S
       foil.position.z = art.position.z + 0.001
       well.position.z = -0.008 - 0.62 * v.open
       plate.position.z = -0.014 - 0.62 * v.open
-      backFace.position.z = -0.026 - 0.62 * v.open
+      cardBack.position.z = art.position.z - 0.022
+      labelBack.position.z = stripBack.position.z = label.position.z - 0.028
       back.position.z = -THICK / 2 - 0.62 * v.open
       renderer.render(scene, camera)
     },
@@ -336,7 +353,8 @@ export function createSlab3d(canvas: HTMLCanvasElement, onChange: () => void): S
       for (const t of pictures.values()) t.dispose()
       labelTex.dispose()
       stripTex.dispose()
-      backTex.dispose()
+      cardBackTex.dispose()
+      labelBackTex.dispose()
       scene.environment?.dispose()
       room.dispose()
       renderer.dispose()

@@ -1,4 +1,4 @@
-// Comprehensive Card Grading Data for BAS Grading Authority
+// Comprehensive Card Grading Data for BAS Grading
 
 export interface Grade {
   number: number

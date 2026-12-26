@@ -3,7 +3,7 @@
 // The print (label, seal strip, back) is painted by slabFaces.ts, the same as on the 3D slab.
 import { useEffect, useRef } from 'react'
 import { type SlabCard } from '../data/cards'
-import { paintBack, paintLabel, paintStrip, slabFonts } from './slabFaces'
+import { paintCardBack, paintLabel, paintLabelBack, paintStrip, slabFonts } from './slabFaces'
 
 interface SlabProps {
   card: SlabCard
@@ -34,7 +34,15 @@ export default function Slab({ card, className = '', tags = false }: SlabProps):
   return (
     <span role="img" aria-label={`${card.name}, ${card.set}, in a slab. Grade ${card.grade}, ${card.gradeName}.`} className={`slab ${className}`}>
       <span aria-hidden="true" className="slab-back">
-        <Print paint={paintBack} card={card} />
+        <span className="slab-tier">
+          <Print paint={paintLabelBack} card={card} />
+        </span>
+        <span className="slab-art">
+          <Print paint={paintCardBack} card={card} />
+        </span>
+        <span className="slab-strip">
+          <Print paint={paintStrip} card={card} />
+        </span>
       </span>
       <span aria-hidden="true" className="slab-side slab-left" />
       <span aria-hidden="true" className="slab-side slab-right" />

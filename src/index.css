@@ -17,6 +17,8 @@ html {
   scroll-behavior: smooth;
   scroll-padding-top: 88px;
 }
+/* The header only stays on screen from tablet size up, so links need no gap for it on phones */
+@media (max-width: 767px) { html { scroll-padding-top: 16px; } }
 html.ready { transition: --c1 0.5s, --c2 0.5s, --c3 0.5s, --c4 0.5s; }
 
 .tone-main { --bg: var(--c1); --tx: var(--c3); --btn: var(--c3); --btn-tx: var(--c1); }
@@ -114,8 +116,13 @@ h3.big { font-size: clamp(24px, 2.4vw, 32px); line-height: 1.12; }
   background-position: calc(50% - var(--turn) * 1.5%) 0;
 }
 .slab-back {
-  transform: translateZ(calc(var(--d) * -1)) rotateY(180deg); overflow: hidden; background: rgba(98, 108, 126, 0.5);
+  transform: translateZ(calc(var(--d) * -1)) rotateY(180deg); background: rgba(98, 108, 126, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.8);
 }
+/* The back of the case is clear: the reverse of the label, card and strip, laid out as on the front */
+.slab-back > span { position: absolute; transform: none; }
+.slab-back .slab-art::after { content: none; }
+.slab-back .slab-strip { left: 4.69%; width: 90.62%; top: calc(var(--w) * 1.514); }
 .slab-side {
   top: 2.5%; bottom: 2.5%; width: calc(var(--d) * 2); left: calc(50% - var(--d));
   background: linear-gradient(90deg, rgba(235, 239, 243, 0.85), rgba(120, 130, 146, 0.7) 50%, rgba(215, 221, 228, 0.8));

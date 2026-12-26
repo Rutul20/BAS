@@ -8,8 +8,8 @@ export default function Footer(): JSX.Element {
     <footer className="tone-ink py-14">
       <div className="wrap">
         <div className="flex flex-col md:flex-row md:items-start justify-between gap-8">
-          <Link to="/" aria-label="BAS, home" className="num text-[44px] leading-none self-start">
-            BAS
+          <Link to="/" aria-label="BAS Grading, home" className="num text-[44px] leading-none self-start">
+            BAS Grading
           </Link>
           <nav aria-label="Footer" className="flex flex-col sm:flex-row flex-wrap sm:gap-x-7">
             <Link to="/#how-it-works" className={link}>Get a card graded</Link>
@@ -20,7 +20,7 @@ export default function Footer(): JSX.Element {
           </nav>
         </div>
         <p className="t-body text-sm mt-10 max-w-[80ch]">
-          © {new Date().getFullYear()} BAS Grading Authority. BAS is independent and is not affiliated with PSA, CGC or any card maker.
+          © {new Date().getFullYear()} BAS Grading. BAS Grading is independent and is not affiliated with PSA, CGC or any card maker.
         </p>
       </div>
     </footer>

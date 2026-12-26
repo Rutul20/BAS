@@ -17,14 +17,14 @@ export default function Navbar(): JSX.Element {
 
   return (
     <header
-      className="tone-main sticky top-0 z-50"
+      className="tone-main relative md:sticky top-0 z-50"
       onKeyDown={(e): void => {
         if (e.key === 'Escape') setOpen(false)
       }}
     >
       <div className="wrap flex items-center gap-7 py-3">
-        <Link to="/" aria-label="BAS, home" className="num text-[30px] leading-none mr-auto py-2">
-          BAS
+        <Link to="/" aria-label="BAS Grading, home" className="num text-[clamp(21px,6.2vw,30px)] leading-none mr-auto py-2 whitespace-nowrap">
+          BAS Grading
         </Link>
         <nav aria-label="Main" className="hidden md:flex gap-7">
           {links.map((l) => (
@@ -38,7 +38,7 @@ export default function Navbar(): JSX.Element {
             </Link>
           ))}
         </nav>
-        <a href={phoneHref} className="g-btn g-btn-primary !min-h-[46px] !px-5">
+        <a href={phoneHref} className="g-btn g-btn-primary !min-h-[46px] !px-5 whitespace-nowrap">
           <Phone aria-hidden="true" className="w-4 h-4" />
           Call us
         </a>

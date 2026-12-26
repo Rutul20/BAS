@@ -82,7 +82,7 @@ export function paintLabel(canvas: HTMLCanvasElement, card: SlabCard, scale: num
   box(ctx, L, LABEL.y, LABEL.w, LABEL.h, '#FFFFFF')
   box(ctx, L + 20, 50, 30, 30, INK, 8)
   text(ctx, 'B', L + 35, 74, { size: 22, color: '#FFFFFF', align: 'center' })
-  text(ctx, 'BAS GRADING AUTHORITY', L + 62, 73, { size: 19, spacing: 1.2 })
+  text(ctx, 'BAS GRADING', L + 62, 73, { size: 19, spacing: 1.2 })
   text(ctx, card.cert, R - 20, 73, { size: 16, mono: true, weight: 700, color: t.ink, align: 'right' })
   ctx.fillStyle = tint(t.ink, 0.2)
   ctx.fillRect(L + 20, 92, LABEL.w - 40, 2)
@@ -122,29 +122,8 @@ export function paintStrip(canvas: HTMLCanvasElement, card: SlabCard, scale: num
   text(ctx, 'UV PROTECTED', STRIP.x + STRIP.w - colW / 2, baseY, opts)
 }
 
-export function paintBack(canvas: HTMLCanvasElement, card: SlabCard, scale: number): void {
-  const ctx: Ctx | null = start(canvas, { x: 0, y: 0, w: SLAB_W, h: SLAB_H }, scale)
-  if (!ctx) return
-  const t: CardTheme = card.theme ?? PLAIN
-  ctx.save()
-  ctx.beginPath()
-  ctx.roundRect(30, 30, SLAB_W - 60, SLAB_H - 60, 22)
-  ctx.clip()
-  ctx.fillStyle = t.ink
-  ctx.fillRect(30, 30, SLAB_W - 60, SLAB_H - 60)
-
-  const colors: string[] = [t.main, '#FFFFFF', t.main, t.second]
-  const sw: number = (SLAB_W - 60) / 4
-  colors.forEach((c: string, i: number): void => {
-    ctx.fillStyle = c
-    ctx.fillRect(30 + i * sw, 30, sw, 14)
-    ctx.fillRect(30 + i * sw, SLAB_H - 44, sw, 14)
-  })
-
-  // The four-part diamond mark
-  const cx: number = SLAB_W / 2
-  const cy = 400
-  const r = 130
+// The four-part diamond mark
+function diamond(ctx: Ctx, cx: number, cy: number, r: number, t: CardTheme, line: number): void {
   const quads: [string, number, number, number, number][] = [
     [t.main, cx, cy - r, cx + r, cy],
     ['#FFFFFF', cx + r, cy, cx, cy + r],
@@ -161,13 +140,81 @@ export function paintBack(canvas: HTMLCanvasElement, card: SlabCard, scale: numb
     ctx.fill()
   })
   ctx.fillStyle = INK
-  ctx.fillRect(cx - 3, cy - r, 6, r * 2)
-  ctx.fillRect(cx - r, cy - 3, r * 2, 6)
+  ctx.fillRect(cx - line / 2, cy - r, line, r * 2)
+  ctx.fillRect(cx - r, cy - line / 2, r * 2, line)
+}
 
-  text(ctx, 'BAS', cx, 660, { size: 150, color: '#FFFFFF', align: 'center', spacing: -4 })
-  text(ctx, 'GRADING AUTHORITY', cx, 712, { size: 26, mono: true, weight: 700, color: '#FFFFFF', align: 'center', spacing: 6 })
-  text(ctx, '4-FACTOR ANALYSIS  /  10-POINT SCALE', cx, 890, { size: 17, mono: true, weight: 700, color: t.main, align: 'center', spacing: 1.5, maxWidth: SLAB_W - 120 })
+// The back of the case is clear, so these are what you see from behind: the reverse of the label...
+export function paintLabelBack(canvas: HTMLCanvasElement, card: SlabCard, scale: number): void {
+  const ctx: Ctx | null = start(canvas, LABEL, scale)
+  if (!ctx) return
+  const t: CardTheme = card.theme ?? PLAIN
+  const L: number = LABEL.x
+  const R: number = LABEL.x + LABEL.w
+  const mid: number = LABEL.y + LABEL.h / 2
+  box(ctx, L, LABEL.y, LABEL.w, LABEL.h, '#FFFFFF')
+  ctx.save()
+  ctx.beginPath()
+  ctx.roundRect(L + 22, mid - 62, 124, 124, 18)
+  ctx.clip()
+  ctx.fillStyle = t.ink
+  ctx.fillRect(L + 22, mid - 62, 124, 124)
+  diamond(ctx, L + 84, mid, 46, t, 3)
   ctx.restore()
+  text(ctx, 'BAS GRADING', L + 168, mid - 14, { size: 44, spacing: -0.5, maxWidth: LABEL.w - 190 })
+  text(ctx, card.cert, L + 170, mid + 22, { size: 20, mono: true, weight: 700, color: t.ink })
+  text(ctx, '4-FACTOR ANALYSIS  /  10-POINT SCALE', L + 170, mid + 54, { size: 14, mono: true, weight: 700, color: t.ink, spacing: 0.8, maxWidth: R - L - 192 })
+}
+
+// ...and the reverse of the card. A plain example design in the card's own colors.
+export function paintCardBack(canvas: HTMLCanvasElement, card: SlabCard, scale: number): void {
+  const ctx: Ctx | null = start(canvas, ART, scale)
+  if (!ctx) return
+  const t: CardTheme = card.theme ?? PLAIN
+  const { x, y, w, h } = ART
+  ctx.save()
+  ctx.beginPath()
+  ctx.roundRect(x, y, w, h, 12)
+  ctx.clip()
+  ctx.fillStyle = t.ink
+  ctx.fillRect(x, y, w, h)
+  // A fine lattice, like the printed pattern on a card back
+  ctx.strokeStyle = tint(t.main, 0.16)
+  ctx.lineWidth = 1.5
+  for (let d = -h; d < w + h; d += 26) {
+    ctx.beginPath()
+    ctx.moveTo(x + d, y)
+    ctx.lineTo(x + d + h, y + h)
+    ctx.moveTo(x + d + h, y)
+    ctx.lineTo(x + d, y + h)
+    ctx.stroke()
+  }
+  ctx.restore()
+  // Border lines
+  ctx.strokeStyle = t.main
+  ctx.lineWidth = 6
+  ctx.beginPath()
+  ctx.roundRect(x + 20, y + 20, w - 40, h - 40, 10)
+  ctx.stroke()
+  ctx.lineWidth = 2
+  ctx.beginPath()
+  ctx.roundRect(x + 34, y + 34, w - 68, h - 68, 6)
+  ctx.stroke()
+  // Emblem
+  const cx: number = x + w / 2
+  const cy: number = y + h / 2
+  ctx.fillStyle = t.ink
+  ctx.beginPath()
+  ctx.arc(cx, cy, 128, 0, Math.PI * 2)
+  ctx.fill()
+  ctx.lineWidth = 5
+  ctx.stroke()
+  ctx.lineWidth = 2
+  ctx.beginPath()
+  ctx.arc(cx, cy, 114, 0, Math.PI * 2)
+  ctx.stroke()
+  diamond(ctx, cx, cy, 74, t, 4)
+  text(ctx, card.series, cx, y + h - 58, { size: 15, mono: true, weight: 700, color: t.main, align: 'center', spacing: 2, maxWidth: w - 110 })
 }
 
 // Canvas text does not fetch fonts by itself, so they are asked for once and the print is repainted
