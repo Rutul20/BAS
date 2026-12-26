@@ -1,6 +1,5 @@
 // The phone number and email on every "Call" and "Email" button.
-// PLACEHOLDER values: replace both, then delete the word PLACEHOLDER from this file.
-// The live deploy refuses to build while that word is here (see vite.config.js).
+// PLACEHOLDER values: the site is live with these, so replace both with the real ones soon.
 export const PHONE = '+00 00000 00000'
 export const EMAIL = 'hello@example.com'
 

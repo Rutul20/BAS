@@ -27,7 +27,7 @@ This project is configured for **automatic continuous deployment to GitHub Pages
 - **Color**: the picked card sets four colors for the whole site. They live with each card in `src/data/cards.ts`.
 - **Slabs**: drawn in CSS 3D (`src/components/Slab.tsx` and the Slab part of `src/index.css`).
 - **Type**: Anton for headings, Figtree for text.
-- **Contact details**: `src/data/contact.ts`. The GitHub Pages deploy fails until the placeholders there are replaced.
+- **Contact details**: `src/data/contact.ts`. The phone number and email there are still placeholders and need replacing.
 
 ---
 
