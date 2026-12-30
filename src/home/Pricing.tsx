@@ -55,7 +55,6 @@ export default function Pricing(): JSX.Element {
         </div>
 
         <div className="t-body mt-8 max-w-[72ch] space-y-2">
-          <p>GST and return shipping are added to these prices.</p>
           <p>*Estimated from the day your card reaches us. It can take longer when we're busy.</p>
           <p>Is your card worth more than {rupees(highestInsured)}? Call or email us for a separate quote.</p>
         </div>

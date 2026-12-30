@@ -1,5 +1,5 @@
 // The grading plans on the price board. Change a price, time or limit here and it changes everywhere.
-// Amounts are in rupees, per card. They started as PSA's US prices at about 93.75 rupees to the dollar
+// Amounts are in rupees, per card, with GST and return shipping included. They started as PSA's US prices at about 93.75 rupees to the dollar
 // (30 December 2026), rounded. The insured amounts are rounded down.
 export interface Plan {
   name: string
