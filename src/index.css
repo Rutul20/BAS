@@ -6,7 +6,7 @@
    Color. One fixed palette. Every section picks a tone, and everything inside reads the
    tone's variables. Red marks the main action, so use it sparingly. Text on red is pure
    white: porcelain on red, and red text on porcelain, are too faint at small sizes.
-   The printed parts of the slabs repeat these colors in components/slabFaces.ts.
+   The slabs have their own black and gold label, painted in components/slabFaces.ts.
    --------------------------------------------------------------------------- */
 :root {
   --paper: #f8f7f4;
@@ -70,27 +70,27 @@ h3.big { font-size: clamp(24px, 2.4vw, 32px); line-height: 1.12; }
    --------------------------------------------------------------------------- */
 .stage { perspective: 1500px; --mx: 0; --my: 0; }
 /* preserve-3d passes the stage's perspective through the box to the slab */
-.slab-box { display: block; width: var(--w); height: calc(var(--w) * 1.62); transform-style: preserve-3d; }
+.slab-box { display: block; width: var(--w); height: calc(var(--w) * 1.65); transform-style: preserve-3d; }
 .slab {
-  --d: calc(var(--w) * 0.036);
+  --d: calc(var(--w) * 0.046);
   --turn: calc(var(--ay, -16) + var(--mx) * var(--swy, 16));
   --tip: calc(var(--ax, 4) + var(--my) * var(--swx, -9));
-  position: relative; display: block; width: var(--w); height: calc(var(--w) * 1.62);
+  position: relative; display: block; width: var(--w); height: calc(var(--w) * 1.65);
   transform-style: preserve-3d; transition: transform 0.25s ease-out;
   transform: rotateY(calc((var(--turn) + var(--spin, 0)) * 1deg)) rotateX(calc(var(--tip) * 1deg)) rotateZ(calc(var(--az, 0) * 1deg));
 }
 .slab > span { position: absolute; }
-.slab-plate, .slab-glass, .slab-back { inset: 0; border-radius: calc(var(--w) * 0.04); }
+.slab-plate, .slab-glass, .slab-back { inset: 0; border-radius: calc(var(--w) * 0.05); }
 .slab-plate, .slab-art, .slab-tier, .slab-glass, .slab-back { -webkit-backface-visibility: hidden; backface-visibility: hidden; }
 .slab-plate {
   transform: translateZ(calc(var(--d) * -0.8 - var(--w) * 0.62 * var(--o, 0)));
   background: rgba(98, 108, 126, 0.5); /* smoky grey, so the case reads on light pages too */
 }
-/* The frosted recess the card sits in */
-.slab-well { position: absolute; left: 4.69%; width: 90.62%; top: calc(var(--w) * 0.4406); height: calc(var(--w) * 1.0578); border-radius: calc(var(--w) * 0.034); background: rgba(255, 255, 255, 0.38); }
+/* The shaded recess the card sits in */
+.slab-well { position: absolute; left: 8.44%; width: 83.12%; top: calc(var(--w) * 0.4094); height: calc(var(--w) * 1.0891); border-radius: calc(var(--w) * 0.01); background: rgba(18, 21, 28, 0.5); }
 .slab canvas { display: block; width: 100%; height: auto; }
 .slab-art {
-  left: 12.34%; width: 75.31%; top: calc(var(--w) * 0.4656); isolation: isolate;
+  left: 10.94%; width: 78.12%; top: calc(var(--w) * 0.4313); isolation: isolate;
   transform: translateZ(calc(var(--d) * 0.2 - var(--w) * 0.21 * var(--o, 0)));
   border-radius: calc(var(--w) * 0.019); box-shadow: 0 calc(var(--w) * 0.019) calc(var(--w) * 0.04) rgba(0, 0, 0, 0.4);
 }
@@ -103,14 +103,20 @@ h3.big { font-size: clamp(24px, 2.4vw, 32px); line-height: 1.12; }
   background-position: calc(50% + var(--turn) * 2.6%) calc(50% + var(--tip) * 2.4%);
   mix-blend-mode: color-dodge; opacity: 0.38;
 }
-.slab-tier { left: 4.69%; width: 90.62%; top: calc(var(--w) * 0.0469); transform: translateZ(calc(var(--d) * 0.5 + var(--w) * 0.23 * var(--o, 0))); }
+.slab-tier { left: 8.44%; width: 83.12%; top: calc(var(--w) * 0.0656); transform: translateZ(calc(var(--d) * 0.5 + var(--w) * 0.23 * var(--o, 0))); }
 .slab-glass {
   transform: translateZ(calc(var(--d) + var(--w) * 0.62 * var(--o, 0)));
   background: linear-gradient(125deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0) 40%, rgba(255, 255, 255, 0.1));
-  border: 1px solid rgba(255, 255, 255, 0.8); box-shadow: inset 0 0 0 calc(var(--w) * 0.01) rgba(255, 255, 255, 0.28);
+  }
+/* The stepped clear edges, window frames and engraving, painted over the whole slab */
+.slab-case { position: absolute; inset: 0; }
+/* The holographic seal is part of the label layer, right under the label. Its colors run as the slab turns. */
+.slab-strip { position: absolute; left: 0; width: 100%; top: calc(var(--w) * 0.2531); }
+.slab-strip::after {
+  content: ''; position: absolute; inset: 0; background-size: 260% 100%; mix-blend-mode: overlay;
+  background-image: linear-gradient(100deg, #ff5fb4, #ffe25a, #4dffce, #5a9bff, #c86bff, #ff5fb4);
+  background-position: calc(50% + var(--turn) * 3%) 0; opacity: 0.55;
 }
-/* The seal strip is part of the label layer, at the foot of the slab */
-.slab-strip { position: absolute; left: 0; width: 100%; top: calc(var(--w) * 1.4672); }
 /* Glare: slides across the plastic as the slab turns */
 .slab-glass::after {
   content: ''; position: absolute; inset: 0; border-radius: inherit; background-size: 260% 100%;
@@ -119,15 +125,15 @@ h3.big { font-size: clamp(24px, 2.4vw, 32px); line-height: 1.12; }
 }
 .slab-back {
   transform: translateZ(calc(var(--d) * -1)) rotateY(180deg); background: rgba(98, 108, 126, 0.5);
-  border: 1px solid rgba(255, 255, 255, 0.8);
 }
 /* The back of the case is clear: the reverse of the label, card and strip, laid out as on the front */
 .slab-back > span { position: absolute; transform: none; }
 .slab-back .slab-art::after { content: none; }
-.slab-back .slab-strip { left: 4.69%; width: 90.62%; top: calc(var(--w) * 1.514); }
+.slab-back .slab-strip { left: 8.44%; width: 83.12%; top: calc(var(--w) * 0.3188); }
 .slab-side {
   top: 2.5%; bottom: 2.5%; width: calc(var(--d) * 2); left: calc(50% - var(--d));
-  background: linear-gradient(90deg, rgba(235, 239, 243, 0.85), rgba(120, 130, 146, 0.7) 50%, rgba(215, 221, 228, 0.8));
+  /* ridged, like the stacked steps of the 3D case */
+  background: repeating-linear-gradient(90deg, rgba(240, 244, 249, 0.9) 0 11%, rgba(120, 130, 146, 0.75) 14% 16.6%);
 }
 .slab-side, .slab-back { opacity: calc(1 - var(--o, 0) * 8); }
 .slab-left { transform: rotateY(-90deg) translateZ(calc(var(--w) * 0.497)); }
@@ -152,12 +158,12 @@ h3.big { font-size: clamp(24px, 2.4vw, 32px); line-height: 1.12; }
    --------------------------------------------------------------------------- */
 .traveller {
   position: fixed; left: 0; top: 0; width: 0; height: 0; z-index: 30; pointer-events: none; visibility: hidden;
-  --mx: 0; --my: 0; perspective: var(--persp, 1500px); perspective-origin: 0 calc(var(--w) * 0.81 * var(--stand, 0));
+  --mx: 0; --my: 0; perspective: var(--persp, 1500px); perspective-origin: 0 calc(var(--w) * 0.825 * var(--stand, 0));
 }
 .traveller.on { visibility: visible; }
 .at-hero .traveller, .at-shelf .traveller { visibility: hidden; }
 .traveller .slab {
-  left: calc(var(--w) * -0.5); top: calc(var(--w) * -0.81); position: absolute; transition: none;
+  left: calc(var(--w) * -0.5); top: calc(var(--w) * -0.825); position: absolute; transition: none;
   transform-origin: 50% calc(50% + 50% * var(--stand, 0));
 }
 .traveller-shadow {
@@ -183,7 +189,7 @@ h3.big { font-size: clamp(24px, 2.4vw, 32px); line-height: 1.12; }
 /* Hero */
 .hero { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 4vw; align-items: center; padding-block: 12px clamp(36px, 5vw, 64px); }
 .hero h1 { font-size: clamp(60px, 11.4vw, 172px); line-height: 0.96; text-transform: uppercase; text-wrap: initial; }
-.hero .stage { --w: clamp(220px, 23vw, 312px); --az: 5; perspective-origin: calc(var(--w) * 0.5) calc(var(--w) * 0.81); grid-column: 2; grid-row: 1 / span 2; padding-right: 1vw; }
+.hero .stage { --w: clamp(220px, 23vw, 312px); --az: 5; perspective-origin: calc(var(--w) * 0.5) calc(var(--w) * 0.825); grid-column: 2; grid-row: 1 / span 2; padding-right: 1vw; }
 .picker { display: flex; gap: 8px; }
 .picker button { flex: 0 1 58px; padding: 3px; border: 3px solid transparent; }
 .picker button[aria-pressed='true'] { border-color: var(--ink); }
@@ -199,7 +205,7 @@ h3.big { font-size: clamp(24px, 2.4vw, 32px); line-height: 1.12; }
 .layers-pin { position: sticky; top: 0; min-height: 100vh; display: grid; align-items: center; overflow: clip; }
 .layers-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 5vw; align-items: center; padding-block: 96px 40px; }
 .layers-stage { --w: clamp(150px, 19vw, 262px); position: relative; height: calc(var(--w) * 2.1); }
-.layers-spot { position: absolute; left: 50%; top: 53%; margin: calc(var(--w) * -0.81) 0 0 calc(var(--w) * -0.5); }
+.layers-spot { position: absolute; left: 50%; top: 53%; margin: calc(var(--w) * -0.825) 0 0 calc(var(--w) * -0.5); }
 /* Without the travelling slab (reduced motion) the section shows its own, already open */
 .layers-open { --o: 1; --ay: 46; --ax: -8; --swy: 0; --swx: 0; }
 @media (max-width: 800px), (max-height: 620px) {
@@ -241,6 +247,28 @@ h3.big { font-size: clamp(24px, 2.4vw, 32px); line-height: 1.12; }
   .shelf-scroll { overflow-x: auto; margin-inline: calc(max(5vw, 16px) * -1); padding-inline: max(5vw, 16px); }
   .shelf-inner { width: 780px; }
 }
+
+/* Price board (home/Pricing.tsx) */
+.price-row {
+  display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 0.8fr) 236px; gap: 0 28px; align-items: center;
+  padding-block: 26px; border-top: 1px solid color-mix(in srgb, var(--tx) 40%, var(--bg));
+}
+.price-row:last-child { border-bottom: 1px solid color-mix(in srgb, var(--tx) 40%, var(--bg)); }
+.price-row.price-head { padding-block: 0 12px; border: 0; font-weight: 600; }
+.price-row h3.big { font-size: clamp(28px, 2.8vw, 38px); }
+.price-figure { display: block; font-size: clamp(30px, 3.2vw, 44px); line-height: 1.1; white-space: nowrap; }
+.price-book { display: flex; gap: 8px; }
+/* Beside the column names the labels are only for screen readers */
+@media (min-width: 1001px) { .price-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+@media (max-width: 1000px) {
+  .price-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 20px; align-items: end; padding-block: 20px; }
+  .price-row.price-head { display: none; }
+  .price-plan { grid-column: 1 / -1; }
+  .price-label { display: block; font-size: 15px; }
+}
+
+/* Phones: cover and buttons share a line, so more plans fit on the screen */
+@media (max-width: 560px) { .price-wide { display: none; } }
 
 /* The demo card sealed in the grading game: the turn starts where the flat card left off, edge-on */
 .seal-box { position: absolute; inset: 0; display: grid; place-items: center; container-type: inline-size; pointer-events: none; }

@@ -24,8 +24,7 @@ export function demoSlab(gradeName: string, image: string): SlabCard {
     series: 'STORM COURIERS',
     title: 'KAIRA VOLT',
     detail: 'DEMO COPY \u2022 NOT A REAL GRADE',
-    cert: '#BAS-DEMO',
-    subs: ['8', '8.5', '8.5', '8']
+    cert: '#BAS-DEMO'
   }
 }
 

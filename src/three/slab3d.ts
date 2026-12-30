@@ -1,6 +1,6 @@
-// The travelling slab as a real 3D object (three.js): a clear two-part case with bevelled edges that
-// reflects a studio room, holding the card and its label. It draws on a see-through canvas that
-// covers the screen. Sizes are in slab widths, so the whole slab is 1 wide and 1.62 tall.
+// The travelling slab as a real 3D object (three.js): a clear two-part case with stepped, bevelled
+// edges that reflect a studio room, holding the card and its label. It draws on a see-through canvas that
+// covers the screen. Sizes are in slab widths, so the whole slab is 1 wide and 1.65 tall.
 // The CSS slab (components/Slab.tsx) stays as the fallback and for the slabs that do not travel.
 import {
   AddEquation,
@@ -26,7 +26,7 @@ import {
   ZeroFactor,
   type Material
 } from 'three'
-import { ART, LABEL, paintCardBack, paintLabel, paintLabelBack, paintStrip, slabFonts, SLAB_W, STRIP, WELL } from '../components/slabFaces'
+import { ART, ENGRAVING, LABEL, paintCardBack, paintEngraving, paintLabel, paintLabelBack, paintStrip, slabFonts, SLAB_H, SLAB_W, STRIP, WELL } from '../components/slabFaces'
 import { type ShowcaseCard } from '../data/cards'
 
 export interface SlabView {
@@ -48,9 +48,8 @@ export interface Slab3d {
   dispose: () => void
 }
 
-const H = 1.62
-const THICK = 0.066
-const BEVEL = 0.005
+const H: number = SLAB_H / SLAB_W
+const THICK = 0.092
 const RAD: number = Math.PI / 180
 
 function roundedRect(w: number, h: number, r: number): Shape {
@@ -167,6 +166,7 @@ export function createSlab3d(canvas: HTMLCanvasElement, onChange: () => void): S
   const labelArt: HTMLCanvasElement = document.createElement('canvas')
   const stripArt: HTMLCanvasElement = document.createElement('canvas')
   const cardBackArt: HTMLCanvasElement = document.createElement('canvas')
+  const engravingArt: HTMLCanvasElement = document.createElement('canvas')
   const labelBackArt: HTMLCanvasElement = document.createElement('canvas')
 
   const scene = new Scene()
@@ -185,35 +185,80 @@ export function createSlab3d(canvas: HTMLCanvasElement, onChange: () => void): S
     return m
   }
 
-  // The case: two bevelled halves that meet in a seam, like a real welded slab
-  const depth: number = THICK / 2 - BEVEL * 2
-  const half = new ExtrudeGeometry(roundedRect(1 - BEVEL * 2, H - BEVEL * 2, 0.04 - BEVEL), {
-    depth,
-    bevelEnabled: true,
-    bevelThickness: BEVEL,
-    bevelSize: BEVEL,
-    bevelSegments: 4,
-    curveSegments: 10
-  })
-  half.translate(0, 0, BEVEL) // now runs from 0 to half the thickness
-  const clearFace = new MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.07, depthWrite: false })
-  const clearEdge = new MeshBasicMaterial({ color: 0xc3cad3, transparent: true, opacity: 0.55, depthWrite: false })
-  // The flat faces reflect faintly so the card stays readable; the bevelled edges catch the lights fully
-  const faceShine: MeshPhysicalMaterial = glossy({ roughness: 0.05, envMapIntensity: 0.15 })
-  const edgeShine: MeshPhysicalMaterial = glossy({ roughness: 0.04, clearcoat: 1, clearcoatRoughness: 0.03, envMapIntensity: 1 })
-
-  const shell = (z: number, order: number): Group => {
-    const g = new Group()
-    const body = new Mesh(half, [clearFace, clearEdge])
-    const gleam = new Mesh(half, [faceShine, edgeShine])
-    body.renderOrder = order
-    gleam.renderOrder = order + 1
-    g.add(body, gleam)
-    g.position.z = z
+  // The case: two halves that meet in a seam, like a real welded slab. Each half is a clear plate
+  // with bevelled frames stacked on it, which make the ridges along the sides and the steps on the face.
+  const HALF: number = THICK / 2
+  // A bevelled block from z0 to z1. With a hole it is a frame.
+  const block = (outline: Shape, z0: number, z1: number, bevel: number): ExtrudeGeometry => {
+    const g = new ExtrudeGeometry(outline, {
+      depth: z1 - z0 - bevel * 2,
+      bevelEnabled: true,
+      bevelThickness: bevel,
+      bevelSize: bevel,
+      bevelOffset: -bevel, // keeps the outline at its given size
+      bevelSegments: 3,
+      curveSegments: 10
+    })
+    g.translate(0, 0, z0 + bevel)
     return g
   }
-  const front: Group = shell(0, 8)
-  const back: Group = shell(-THICK / 2, 0)
+  // A frame around the slab, between two distances from its outer edge
+  const rim = (outer: number, inner: number, z0: number, z1: number, bevel: number): ExtrudeGeometry => {
+    const shape: Shape = roundedRect(1 - outer * 2, H - outer * 2, 0.05 - outer * 0.6)
+    shape.holes.push(roundedRect(1 - inner * 2, H - inner * 2, 0.05 - inner * 0.6))
+    return block(shape, z0, z1, bevel)
+  }
+  // A thin raised frame around a window
+  const windowFrame = (part: { x: number; y: number; w: number; h: number }): ExtrudeGeometry => {
+    const at = place(part)
+    const shape: Shape = roundedRect(at.w + 0.024, at.h + 0.024, 0.016)
+    shape.holes.push(roundedRect(at.w + 0.008, at.h + 0.008, 0.01))
+    const g: ExtrudeGeometry = block(shape, HALF - 0.004, HALF + 0.004, 0.0025)
+    g.translate(0, at.y, 0)
+    return g
+  }
+  const labelWindow = { x: LABEL.x, y: LABEL.y, w: LABEL.w, h: STRIP.y + STRIP.h - LABEL.y }
+  const plateShape: ExtrudeGeometry = block(roundedRect(0.988, H - 0.012, 0.046), 0, HALF, 0.003)
+  const frames: ExtrudeGeometry[] = [
+    rim(0, 0.024, 0.001, 0.014, 0.0035),
+    rim(0, 0.024, 0.017, 0.03, 0.0035),
+    rim(0, 0.024, 0.033, HALF + 0.009, 0.005),
+    rim(0.03, 0.042, HALF - 0.004, HALF + 0.005, 0.003),
+    windowFrame(labelWindow),
+    windowFrame(WELL)
+  ]
+  const clearFace = new MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.05, depthWrite: false })
+  const clearEdge = new MeshBasicMaterial({ color: 0xc3cad3, transparent: true, opacity: 0.55, depthWrite: false })
+  const frameFace = new MeshBasicMaterial({ color: 0xe6ebf3, transparent: true, opacity: 0.2, depthWrite: false })
+  const frameEdge = new MeshBasicMaterial({ color: 0x4a5468, transparent: true, opacity: 0.5, depthWrite: false })
+  // The flat faces reflect faintly so the card stays readable; the bevelled edges catch the lights fully
+  const faceShine: MeshPhysicalMaterial = glossy({ roughness: 0.05, envMapIntensity: 0.15 })
+  const edgeShine: MeshPhysicalMaterial = glossy({ roughness: 0.04, clearcoat: 1, clearcoatRoughness: 0.03, envMapIntensity: 1.7 })
+  edgeShine.envMapRotation.y = 5.1 // unlike the faces, the edges catch a light at rest
+  const engravingTex = new CanvasTexture(engravingArt)
+  engravingTex.colorSpace = SRGBColorSpace
+  const engravingMat = new MeshBasicMaterial({ map: engravingTex, transparent: true, depthWrite: false })
+  const engravingAt = place(ENGRAVING)
+  const engravingShape: ShapeGeometry = panel(engravingAt.w, engravingAt.h, 0.001)
+
+  // Both halves are the same part; the back one is turned around
+  const shell = (): Group => {
+    const g = new Group()
+    const add = (shape: ExtrudeGeometry, face: Material, edge: Material): void => {
+      g.add(new Mesh(shape, [face, edge]), new Mesh(shape, [faceShine, edgeShine]))
+    }
+    add(plateShape, clearFace, clearEdge)
+    for (const f of frames) add(f, frameFace, frameEdge)
+    const engraving = new Mesh(engravingShape, engravingMat)
+    engraving.position.set(0, engravingAt.y, HALF + 0.002)
+    g.add(engraving)
+    return g
+  }
+  // The half nearest the viewer is drawn last, over the card
+  const order = (g: Group, first: number): void => g.children.forEach((c, i): void => void (c.renderOrder = first + i / 100))
+  const front: Group = shell()
+  const back: Group = shell()
+  back.rotation.y = Math.PI
 
   // Inside the case, back to front
   const frost = (w: number, h: number, r: number, color: number, opacity: number): Mesh =>
@@ -225,11 +270,11 @@ export function createSlab3d(canvas: HTMLCanvasElement, onChange: () => void): S
     return [new Mesh(panel(w, h, r), new MeshBasicMaterial({ map: tex, transparent: true, alphaTest: 0.5 })), tex]
   }
 
-  const plate: Mesh = frost(0.985, H - 0.015, 0.037, 0x626c7e, 0.5) // the smoky grey body of the case
+  const plate: Mesh = frost(0.985, H - 0.015, 0.044, 0x626c7e, 0.34) // the smoky grey body of the case
   plate.renderOrder = 2
   ;(plate.material as MeshBasicMaterial).side = DoubleSide // the back of the case is clear, so the smoke shows from behind too
   const wellAt = place(WELL)
-  const well: Mesh = frost(wellAt.w, wellAt.h, 0.034, 0xffffff, 0.38) // the frosted recess the card sits in
+  const well: Mesh = frost(wellAt.w, wellAt.h, 0.01, 0x12151c, 0.5) // the shaded recess the card sits in
   well.renderOrder = 3
   well.position.y = wellAt.y
 
@@ -248,14 +293,21 @@ export function createSlab3d(canvas: HTMLCanvasElement, onChange: () => void): S
   art.position.y = foil.position.y = artAt.y
 
   const labelAt = place(LABEL)
-  const [label, labelTex] = printed(labelArt, labelAt.w, labelAt.h, 0.034)
+  const [label, labelTex] = printed(labelArt, labelAt.w, labelAt.h, 0.008)
   label.renderOrder = 6
   label.position.y = labelAt.y
 
   const stripAt = place(STRIP)
-  const [strip, stripTex] = printed(stripArt, stripAt.w, stripAt.h, 0.0375)
+  const [strip, stripTex] = printed(stripArt, stripAt.w, stripAt.h, 0.004)
   strip.renderOrder = 6
   strip.position.y = stripAt.y // moves with the label: both are the printed layer
+  // The seal's own film, stronger than the card's, so its colors run as the slab turns
+  const holo = new Mesh(
+    strip.geometry,
+    glossy({ roughness: 0.3, ior: 2.3, iridescence: 1, iridescenceIOR: 2.1, iridescenceThicknessMinimum: 250, iridescenceThicknessMaximum: 700, envMapIntensity: 0.55 })
+  )
+  holo.renderOrder = 6.5
+  holo.position.y = stripAt.y
 
   // Seen from behind through the clear back: the reverse of the card, the label and the strip.
   // They face backwards, so the front never shows them, and sit just behind the smoky plate.
@@ -267,12 +319,12 @@ export function createSlab3d(canvas: HTMLCanvasElement, onChange: () => void): S
     return [mesh, tex]
   }
   const [cardBack, cardBackTex] = reverse(cardBackArt, artAt, 0.019)
-  const [labelBack, labelBackTex] = reverse(labelBackArt, labelAt, 0.034)
-  const [stripBack] = reverse(stripArt, stripAt, 0.0375)
+  const [labelBack, labelBackTex] = reverse(labelBackArt, labelAt, 0.008)
+  const [stripBack] = reverse(stripArt, stripAt, 0.004)
   ;(stripBack.material as MeshBasicMaterial).map = stripTex
 
   const body = new Group() // lifted so the slab can turn about its bottom edge
-  body.add(back, plate, well, art, foil, label, strip, cardBack, labelBack, stripBack, front)
+  body.add(back, plate, well, art, foil, label, strip, holo, cardBack, labelBack, stripBack, front)
   const slab = new Group()
   slab.rotation.order = 'YXZ'
   slab.add(body)
@@ -288,7 +340,8 @@ export function createSlab3d(canvas: HTMLCanvasElement, onChange: () => void): S
     paintStrip(stripArt, current, PRINT)
     paintCardBack(cardBackArt, current, PRINT)
     paintLabelBack(labelBackArt, current, PRINT)
-    labelTex.needsUpdate = stripTex.needsUpdate = cardBackTex.needsUpdate = labelBackTex.needsUpdate = true
+    paintEngraving(engravingArt, current, PRINT)
+    engravingTex.needsUpdate = labelTex.needsUpdate = stripTex.needsUpdate = cardBackTex.needsUpdate = labelBackTex.needsUpdate = true
     onChange()
   }
   // The label uses the site's fonts, which may arrive after the first paint
@@ -346,7 +399,11 @@ export function createSlab3d(canvas: HTMLCanvasElement, onChange: () => void): S
       plate.position.z = -0.014 - 0.62 * v.open
       cardBack.position.z = art.position.z - 0.022
       labelBack.position.z = stripBack.position.z = label.position.z - 0.028
-      back.position.z = -THICK / 2 - 0.62 * v.open
+      holo.position.z = strip.position.z + 0.001
+      back.position.z = -0.62 * v.open
+      const facing: boolean = Math.cos(v.turn * RAD) * Math.cos(v.tip * RAD) > 0
+      order(front, facing ? 8 : 0)
+      order(back, facing ? 0 : 8)
       renderer.render(scene, camera)
     },
     dispose(): void {
@@ -358,6 +415,7 @@ export function createSlab3d(canvas: HTMLCanvasElement, onChange: () => void): S
       for (const t of pictures.values()) t.dispose()
       labelTex.dispose()
       stripTex.dispose()
+      engravingTex.dispose()
       cardBackTex.dispose()
       labelBackTex.dispose()
       reflections.dispose()

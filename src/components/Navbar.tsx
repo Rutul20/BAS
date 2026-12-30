@@ -5,6 +5,7 @@ import { phoneHref } from '../data/contact'
 
 const links: { name: string; to: string }[] = [
   { name: 'Get a card graded', to: '/#how-it-works' },
+  { name: 'Pricing', to: '/#pricing' },
   { name: 'Sell a card', to: '/#sell' },
   { name: 'Grading scale', to: '/grading-scale' }
 ]
@@ -22,11 +23,11 @@ export default function Navbar(): JSX.Element {
         if (e.key === 'Escape') setOpen(false)
       }}
     >
-      <div className="wrap flex items-center gap-7 py-3">
+      <div className="wrap flex items-center gap-7 md:gap-5 lg:gap-7 py-3">
         <Link to="/" aria-label="BAS Grading, home" className="num text-[clamp(21px,6.2vw,30px)] leading-none mr-auto py-2 whitespace-nowrap">
           BAS Grading
         </Link>
-        <nav aria-label="Main" className="hidden md:flex gap-7">
+        <nav aria-label="Main" className="hidden md:flex gap-4 lg:gap-7 text-[15px] lg:text-base whitespace-nowrap">
           {links.map((l) => (
             <Link
               key={l.name}

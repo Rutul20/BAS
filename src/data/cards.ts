@@ -5,12 +5,11 @@ export interface SlabCard {
   grade: string
   gradeName: string
   image: string
-  // Printed on the slab's label. The cert numbers and sub-grades are examples, like the cards.
+  // Printed on the slab's label. The cert numbers are examples, like the cards.
   series: string
   title: string
   detail: string
   cert: string
-  subs: [string, string, string, string] // centering, corners, edges, surface
 }
 
 export interface ShowcaseCard extends SlabCard {
@@ -30,8 +29,7 @@ export const cards: ShowcaseCard[] = [
     series: '2023 ONE PIECE CARD GAME',
     title: 'MONKEY D. LUFFY (OP05-119)',
     detail: 'SECRET MANGA BACKGROUND \u2022 FOIL',
-    cert: '#BAS-883190',
-    subs: ['10', '10', '10', '9.5']
+    cert: '#BAS-883190'
   },
   {
     id: 'dragon',
@@ -43,8 +41,7 @@ export const cards: ShowcaseCard[] = [
     series: 'HOLOGRAPHIC DRAGON SERIES',
     title: 'MAGMA BLAZE DRAGON LV. 72',
     detail: 'HOLOGRAPHIC FOIL',
-    cert: '#BAS-771204',
-    subs: ['9.5', '10', '9.5', '9.5']
+    cert: '#BAS-771204'
   },
   {
     id: 'marcus',
@@ -56,8 +53,7 @@ export const cards: ShowcaseCard[] = [
     series: "RETRO HOOPS '87",
     title: 'MARCUS "THE LEAP" DAVIS',
     detail: 'SKYLINE CRIMSON \u2022 TOP STAR ATHLETE',
-    cert: '#BAS-640318',
-    subs: ['9', '9', '9.5', '9']
+    cert: '#BAS-640318'
   },
   {
     id: 'lotus',
@@ -69,8 +65,7 @@ export const cards: ShowcaseCard[] = [
     series: 'CAVULS COLLECTION',
     title: 'BLACK LOTUS',
     detail: 'BLACK LIGHT \u2022 HAND-PAINTED ART',
-    cert: '#BAS-915527',
-    subs: ['10', '9.5', '9.5', '9.5']
+    cert: '#BAS-915527'
   },
   {
     id: 'kaira',
@@ -82,7 +77,6 @@ export const cards: ShowcaseCard[] = [
     series: 'STORM COURIERS',
     title: 'KAIRA VOLT',
     detail: 'FIRST PRINT \u2022 FOIL',
-    cert: '#BAS-204466',
-    subs: ['10', '10', '9.5', '10']
+    cert: '#BAS-204466'
   }
 ]

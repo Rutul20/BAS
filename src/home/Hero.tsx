@@ -28,7 +28,7 @@ export default function Hero(): JSX.Element {
         </div>
         <div className="flex flex-col xl:flex-row xl:items-end justify-between gap-8 md:mt-10">
           <div>
-            <p className="lead">Call or email for a quote. We grade it, seal it and send it back.</p>
+            <p className="lead">Pick a plan, then call or email to book. We grade your card, seal it and send it back.</p>
             <ContactButtons className="mt-6" />
           </div>
           <div role="group" aria-label="Pick a card to see its slab" className="picker">

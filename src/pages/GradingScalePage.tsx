@@ -47,7 +47,7 @@ export default function GradingScalePage(): JSX.Element {
             ))}
           </ul>
           <p className="t-body mt-8 max-w-[68ch] text-[15px]">
-            These descriptions are a guide. We can only give a grade after seeing the card itself, so a quote is not a promised grade.
+            These descriptions are a guide. We can only give a grade after seeing the card itself, so booking a plan does not promise a grade.
           </p>
         </div>
       </section>

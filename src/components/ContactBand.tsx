@@ -6,7 +6,7 @@ export default function ContactBand(): JSX.Element {
       <div className="wrap">
         <h2 className="big">Tell us about your card</h2>
         <p className="lead t-body mt-4">
-          Have its name and set ready, and a few photos if you're emailing. We'll quote you before you send anything.
+          Have its name and set ready, and the plan you want. If you're emailing, add a few photos.
         </p>
         <div className="mt-10 grid md:grid-cols-2 gap-8">
           <p>

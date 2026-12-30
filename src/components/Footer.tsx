@@ -13,6 +13,7 @@ export default function Footer(): JSX.Element {
           </Link>
           <nav aria-label="Footer" className="flex flex-col sm:flex-row flex-wrap sm:gap-x-7">
             <Link to="/#how-it-works" className={link}>Get a card graded</Link>
+            <Link to="/#pricing" className={link}>Pricing</Link>
             <Link to="/#sell" className={link}>Sell a card</Link>
             <Link to="/grading-scale" className={link}>Grading scale</Link>
             <a href={phoneHref} className={link}>{PHONE}</a>

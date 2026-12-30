@@ -85,7 +85,7 @@ export default function Traveller(): JSX.Element {
 
       // Where each trip starts and ends, as heights on screen
       const heroLeave: number = Math.min(H.y + window.scrollY, vh * 0.3)
-      const layersHold: number = pinned ? L.y - pinTop : stickTop + L.w * 0.81 // where the spot stays still
+      const layersHold: number = pinned ? L.y - pinTop : stickTop + L.w * 0.825 // where the spot stays still
       const t1: number = trip(heroLeave, H.y, L.y, layersHold)
       const t2: number = trip(layersHold, L.y, G.y, vh * 0.26)
       const t3: number = trip(vh * 0.14, G.y, S.y, vh * 0.72)
@@ -94,7 +94,7 @@ export default function Traveller(): JSX.Element {
       // How far the layers are apart: they open and close during the hold
       const lane: DOMRect = track.getBoundingClientRect()
       const pad: number = L.w * 0.2
-      const held: number = pinned ? -box.top / (box.height - vh) : (stickTop - lane.top - pad) / (lane.height - pad - L.w * 1.62)
+      const held: number = pinned ? -box.top / (box.height - vh) : (stickTop - lane.top - pad) / (lane.height - pad - L.w * 1.65)
       let open: number = ease(clamp((held - 0.05) / 0.3)) * (1 - ease(clamp((held - 0.72) / 0.24)))
       if (t1 < 0.98 || t2 > 0.02) open = 0
 
