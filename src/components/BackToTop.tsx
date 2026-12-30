@@ -16,7 +16,7 @@ export default function BackToTop(): JSX.Element | null {
       type="button"
       onClick={(): void => window.scrollTo({ top: 0 })}
       aria-label="Back to top"
-      className="hidden md:flex fixed bottom-6 right-6 z-40 w-12 h-12 items-center justify-center bg-white text-[var(--c3)] border-2 border-[var(--c3)]"
+      className="hidden md:flex fixed bottom-6 right-6 z-40 w-12 h-12 items-center justify-center bg-white text-[var(--ink)] border-2 border-[var(--ink)]"
     >
       <ArrowUp aria-hidden="true" className="w-5 h-5" />
     </button>

@@ -11,7 +11,7 @@ const checks: { name: string; text: string }[] = [
 export default function GradingScalePage(): JSX.Element {
   return (
     <>
-      <section className="tone-main pt-10 pb-16 sm:pb-24">
+      <section className="tone-paper pt-10 pb-16 sm:pb-24">
         <div className="wrap">
           <h1 className="big uppercase text-[clamp(56px,11.4vw,172px)] !leading-[0.96]">Grading scale</h1>
           <p className="lead mt-6">Nineteen grades, from 10 (Gem Mint) down to 1 (Poor). Every card is checked on the same four things.</p>
@@ -33,7 +33,7 @@ export default function GradingScalePage(): JSX.Element {
             {gradingScale.map((g) => (
               <li
                 key={g.displayNumber}
-                className="grid grid-cols-[84px_minmax(0,1fr)] lg:grid-cols-[120px_240px_minmax(0,1fr)] gap-x-5 lg:gap-x-10 py-6 border-t border-[color-mix(in_srgb,var(--c3)_30%,#fff)]"
+                className="grid grid-cols-[84px_minmax(0,1fr)] lg:grid-cols-[120px_240px_minmax(0,1fr)] gap-x-5 lg:gap-x-10 py-6 border-t border-[color-mix(in_srgb,var(--ink)_30%,#fff)]"
               >
                 <span className="num text-[52px] lg:text-[64px] leading-none row-span-2 lg:row-span-1">{g.displayNumber}</span>
                 <h3 className="big">{g.name}</h3>

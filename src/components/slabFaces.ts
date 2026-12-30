@@ -1,7 +1,7 @@
 // Paints the printed parts of a slab: the grade label, the seal strip and the back.
 // Both the CSS slab and the 3D slab use these, so every slab on the site carries the same print.
 // Measurements are in "slab units": the slab is 640 wide and 1037 tall.
-import { type CardTheme, type SlabCard } from '../data/cards'
+import { type SlabCard } from '../data/cards'
 
 export const SLAB_W = 640
 export const SLAB_H = 1037
@@ -11,11 +11,12 @@ export const WELL = { x: 30, y: 282, w: 580, h: 677 } as const
 export const ART = { x: 79, y: 298, w: 482, h: 645 } as const
 export const STRIP = { x: 30, y: 969, w: 580, h: 48 } as const
 
-const INK = '#000000'
+// The site's palette (see src/index.css). Canvas cannot read CSS variables.
+const INK = '#202020'
+const RED = '#c84b31'
+const WHITE = '#ffffff'
 const SANS = '"Plus Jakarta Sans", Figtree, system-ui, sans-serif'
 const MONO = '"JetBrains Mono", ui-monospace, monospace'
-// Used when a slab has no card colors of its own (the demo card in the grading game)
-const PLAIN: CardTheme = { main: '#FCA311', second: '#003566', ink: '#14213D', onSecond: '#ffffff' }
 
 type Ctx = CanvasRenderingContext2D
 
@@ -76,59 +77,57 @@ const tint = (hex: string, alpha: number): string => {
 export function paintLabel(canvas: HTMLCanvasElement, card: SlabCard, scale: number): void {
   const ctx: Ctx | null = start(canvas, LABEL, scale)
   if (!ctx) return
-  const t: CardTheme = card.theme ?? PLAIN
   const L: number = LABEL.x
   const R: number = LABEL.x + LABEL.w
-  box(ctx, L, LABEL.y, LABEL.w, LABEL.h, '#FFFFFF')
+  box(ctx, L, LABEL.y, LABEL.w, LABEL.h, WHITE)
   box(ctx, L + 20, 50, 30, 30, INK, 8)
-  text(ctx, 'B', L + 35, 74, { size: 22, color: '#FFFFFF', align: 'center' })
+  text(ctx, 'B', L + 35, 74, { size: 22, color: WHITE, align: 'center' })
   text(ctx, 'BAS GRADING', L + 62, 73, { size: 19, spacing: 1.2 })
-  text(ctx, card.cert, R - 20, 73, { size: 16, mono: true, weight: 700, color: t.ink, align: 'right' })
-  ctx.fillStyle = tint(t.ink, 0.2)
+  text(ctx, card.cert, R - 20, 73, { size: 16, mono: true, weight: 700, color: RED, align: 'right' })
+  ctx.fillStyle = tint(INK, 0.2)
   ctx.fillRect(L + 20, 92, LABEL.w - 40, 2)
 
   box(ctx, R - 150, 106, 130, 96, INK, 14)
-  text(ctx, card.grade, R - 85, 166, { size: 58, color: '#FFFFFF', align: 'center', maxWidth: 110 })
-  text(ctx, card.gradeName.toUpperCase(), R - 85, 190, { size: 13, color: '#FFFFFF', align: 'center', spacing: 1, maxWidth: 116 })
+  text(ctx, card.grade, R - 85, 166, { size: 58, color: WHITE, align: 'center', maxWidth: 110 })
+  text(ctx, card.gradeName.toUpperCase(), R - 85, 190, { size: 13, color: WHITE, align: 'center', spacing: 1, maxWidth: 116 })
 
   const infoW: number = LABEL.w - 40 - 150
   text(ctx, card.series, L + 20, 130, { size: 19, maxWidth: infoW })
-  text(ctx, card.title, L + 20, 160, { size: 20, color: t.ink, maxWidth: infoW })
-  text(ctx, card.detail, L + 20, 188, { size: 14, mono: true, weight: 700, color: t.ink, maxWidth: infoW })
+  text(ctx, card.title, L + 20, 160, { size: 20, color: INK, maxWidth: infoW })
+  text(ctx, card.detail, L + 20, 188, { size: 14, mono: true, weight: 700, color: INK, maxWidth: infoW })
 
   const names: string[] = ['CENT', 'CORN', 'EDGE', 'SURF']
   const tileW: number = (LABEL.w - 40 - 18) / 4
   names.forEach((name: string, i: number): void => {
     const x: number = L + 20 + i * (tileW + 6)
-    box(ctx, x, 212, tileW, 40, tint(t.ink, 0.1), 10)
-    text(ctx, name, x + 10, 238, { size: 12, mono: true, weight: 700, color: t.ink })
+    box(ctx, x, 212, tileW, 40, tint(INK, 0.1), 10)
+    text(ctx, name, x + 10, 238, { size: 12, mono: true, weight: 700, color: INK })
     text(ctx, card.subs[i], x + tileW - 10, 240, { size: 18, mono: true, align: 'right' })
   })
 }
 
 // A white bar in three equal columns, with the pill exactly in the middle
-export function paintStrip(canvas: HTMLCanvasElement, card: SlabCard, scale: number): void {
+export function paintStrip(canvas: HTMLCanvasElement, _card: SlabCard, scale: number): void {
   const ctx: Ctx | null = start(canvas, STRIP, scale)
   if (!ctx) return
-  const t: CardTheme = card.theme ?? PLAIN
   const colW: number = STRIP.w / 3
   const baseY: number = STRIP.y + STRIP.h / 2 + 5
   const mid: number = SLAB_W / 2
-  const opts = { size: 13, mono: true, weight: 700, color: t.ink, align: 'center' as const, spacing: 0.5, maxWidth: colW - 24 }
-  box(ctx, STRIP.x, STRIP.y, STRIP.w, STRIP.h, '#FFFFFF', 24)
+  const opts = { size: 13, mono: true, weight: 700, color: INK, align: 'center' as const, spacing: 0.5, maxWidth: colW - 24 }
+  box(ctx, STRIP.x, STRIP.y, STRIP.w, STRIP.h, WHITE, 24)
   text(ctx, 'HERMETIC SONIC SEAL', STRIP.x + colW / 2, baseY, opts)
-  box(ctx, mid - 68, STRIP.y + 8, 136, STRIP.h - 16, t.main, 16)
-  text(ctx, 'BAS VERIFIED', mid, baseY, { ...opts, color: t.ink, maxWidth: 120 })
+  box(ctx, mid - 68, STRIP.y + 8, 136, STRIP.h - 16, RED, 16)
+  text(ctx, 'BAS VERIFIED', mid, baseY, { ...opts, color: WHITE, maxWidth: 120 })
   text(ctx, 'UV PROTECTED', STRIP.x + STRIP.w - colW / 2, baseY, opts)
 }
 
 // The four-part diamond mark
-function diamond(ctx: Ctx, cx: number, cy: number, r: number, t: CardTheme, line: number): void {
+function diamond(ctx: Ctx, cx: number, cy: number, r: number, line: number): void {
   const quads: [string, number, number, number, number][] = [
-    [t.main, cx, cy - r, cx + r, cy],
-    ['#FFFFFF', cx + r, cy, cx, cy + r],
-    [t.main, cx, cy + r, cx - r, cy],
-    [t.second, cx - r, cy, cx, cy - r]
+    [RED, cx, cy - r, cx + r, cy],
+    [WHITE, cx + r, cy, cx, cy + r],
+    [RED, cx, cy + r, cx - r, cy],
+    [WHITE, cx - r, cy, cx, cy - r]
   ]
   quads.forEach(([color, x1, y1, x2, y2]: [string, number, number, number, number]): void => {
     ctx.beginPath()
@@ -148,38 +147,36 @@ function diamond(ctx: Ctx, cx: number, cy: number, r: number, t: CardTheme, line
 export function paintLabelBack(canvas: HTMLCanvasElement, card: SlabCard, scale: number): void {
   const ctx: Ctx | null = start(canvas, LABEL, scale)
   if (!ctx) return
-  const t: CardTheme = card.theme ?? PLAIN
   const L: number = LABEL.x
   const R: number = LABEL.x + LABEL.w
   const mid: number = LABEL.y + LABEL.h / 2
-  box(ctx, L, LABEL.y, LABEL.w, LABEL.h, '#FFFFFF')
+  box(ctx, L, LABEL.y, LABEL.w, LABEL.h, WHITE)
   ctx.save()
   ctx.beginPath()
   ctx.roundRect(L + 22, mid - 62, 124, 124, 18)
   ctx.clip()
-  ctx.fillStyle = t.ink
+  ctx.fillStyle = INK
   ctx.fillRect(L + 22, mid - 62, 124, 124)
-  diamond(ctx, L + 84, mid, 46, t, 3)
+  diamond(ctx, L + 84, mid, 46, 3)
   ctx.restore()
   text(ctx, 'BAS GRADING', L + 168, mid - 14, { size: 44, spacing: -0.5, maxWidth: LABEL.w - 190 })
-  text(ctx, card.cert, L + 170, mid + 22, { size: 20, mono: true, weight: 700, color: t.ink })
-  text(ctx, '4-FACTOR ANALYSIS  /  10-POINT SCALE', L + 170, mid + 54, { size: 14, mono: true, weight: 700, color: t.ink, spacing: 0.8, maxWidth: R - L - 192 })
+  text(ctx, card.cert, L + 170, mid + 22, { size: 20, mono: true, weight: 700, color: RED })
+  text(ctx, '4-FACTOR ANALYSIS  /  10-POINT SCALE', L + 170, mid + 54, { size: 14, mono: true, weight: 700, color: INK, spacing: 0.8, maxWidth: R - L - 192 })
 }
 
-// ...and the reverse of the card. A plain example design in the card's own colors.
+// ...and the reverse of the card. A plain example design in the BAS colors.
 export function paintCardBack(canvas: HTMLCanvasElement, card: SlabCard, scale: number): void {
   const ctx: Ctx | null = start(canvas, ART, scale)
   if (!ctx) return
-  const t: CardTheme = card.theme ?? PLAIN
   const { x, y, w, h } = ART
   ctx.save()
   ctx.beginPath()
   ctx.roundRect(x, y, w, h, 12)
   ctx.clip()
-  ctx.fillStyle = t.ink
+  ctx.fillStyle = INK
   ctx.fillRect(x, y, w, h)
   // A fine lattice, like the printed pattern on a card back
-  ctx.strokeStyle = tint(t.main, 0.16)
+  ctx.strokeStyle = tint(RED, 0.16)
   ctx.lineWidth = 1.5
   for (let d = -h; d < w + h; d += 26) {
     ctx.beginPath()
@@ -191,7 +188,7 @@ export function paintCardBack(canvas: HTMLCanvasElement, card: SlabCard, scale: 
   }
   ctx.restore()
   // Border lines
-  ctx.strokeStyle = t.main
+  ctx.strokeStyle = RED
   ctx.lineWidth = 6
   ctx.beginPath()
   ctx.roundRect(x + 20, y + 20, w - 40, h - 40, 10)
@@ -203,7 +200,7 @@ export function paintCardBack(canvas: HTMLCanvasElement, card: SlabCard, scale: 
   // Emblem
   const cx: number = x + w / 2
   const cy: number = y + h / 2
-  ctx.fillStyle = t.ink
+  ctx.fillStyle = INK
   ctx.beginPath()
   ctx.arc(cx, cy, 128, 0, Math.PI * 2)
   ctx.fill()
@@ -213,8 +210,8 @@ export function paintCardBack(canvas: HTMLCanvasElement, card: SlabCard, scale: 
   ctx.beginPath()
   ctx.arc(cx, cy, 114, 0, Math.PI * 2)
   ctx.stroke()
-  diamond(ctx, cx, cy, 74, t, 4)
-  text(ctx, card.series, cx, y + h - 58, { size: 15, mono: true, weight: 700, color: t.main, align: 'center', spacing: 2, maxWidth: w - 110 })
+  diamond(ctx, cx, cy, 74, 4)
+  text(ctx, card.series, cx, y + h - 58, { size: 15, mono: true, weight: 700, color: WHITE, align: 'center', spacing: 2, maxWidth: w - 110 })
 }
 
 // Canvas text does not fetch fonts by itself, so they are asked for once and the print is repainted

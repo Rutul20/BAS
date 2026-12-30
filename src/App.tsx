@@ -5,7 +5,7 @@ import Footer from './components/Footer'
 import Navbar from './components/Navbar'
 import GradingScalePage from './pages/GradingScalePage'
 import HomePage from './pages/HomePage'
-import { CardThemeProvider } from './theme/CardTheme'
+import { PickedCardProvider } from './theme/PickedCard'
 
 // A link to "/#sell" scrolls there, also from another page. Any other link starts at the top.
 function ScrollOnNavigate(): null {
@@ -21,7 +21,7 @@ function ScrollOnNavigate(): null {
 export default function App(): JSX.Element {
   return (
     <BrowserRouter basename={import.meta.env.BASE_URL}>
-      <CardThemeProvider>
+      <PickedCardProvider>
         <Navbar />
         <main>
           <Routes>
@@ -34,7 +34,7 @@ export default function App(): JSX.Element {
         <Footer />
         <BackToTop />
         <ScrollOnNavigate />
-      </CardThemeProvider>
+      </PickedCardProvider>
     </BrowserRouter>
   )
 }

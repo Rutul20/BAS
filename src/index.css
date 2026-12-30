@@ -3,15 +3,17 @@
 @tailwind utilities;
 
 /* ---------------------------------------------------------------------------
-   Color. The picked card sets four colors (see theme/CardTheme.tsx):
-   --c1 main, --c2 second, --c3 ink on main, --c4 text on second.
-   Every section picks a tone, and everything inside reads the tone's variables.
+   Color. One fixed palette. Every section picks a tone, and everything inside reads the
+   tone's variables. Red marks the main action, so use it sparingly. Text on red is pure
+   white: porcelain on red, and red text on porcelain, are too faint at small sizes.
+   The printed parts of the slabs repeat these colors in components/slabFaces.ts.
    --------------------------------------------------------------------------- */
-/* Plain until the script has picked a card, so no card's colors flash first */
-@property --c1 { syntax: '<color>'; inherits: true; initial-value: #ffffff; }
-@property --c2 { syntax: '<color>'; inherits: true; initial-value: #f2f2f2; }
-@property --c3 { syntax: '<color>'; inherits: true; initial-value: #14161c; }
-@property --c4 { syntax: '<color>'; inherits: true; initial-value: #14161c; }
+:root {
+  --paper: #f8f7f4;
+  --ink: #202020;
+  --red: #c84b31;
+  --tint: color-mix(in srgb, var(--ink) 7%, var(--paper));
+}
 
 html {
   scroll-behavior: smooth;
@@ -19,24 +21,23 @@ html {
 }
 /* The header only stays on screen from tablet size up, so links need no gap for it on phones */
 @media (max-width: 767px) { html { scroll-padding-top: 16px; } }
-html.ready { transition: --c1 0.5s, --c2 0.5s, --c3 0.5s, --c4 0.5s; }
 
-.tone-main { --bg: var(--c1); --tx: var(--c3); --btn: var(--c3); --btn-tx: var(--c1); }
-.tone-second { --bg: var(--c2); --tx: var(--c4); --btn: var(--c4); --btn-tx: var(--c2); }
-.tone-tint { --bg: color-mix(in srgb, var(--c1) 34%, #fff); --tx: var(--c3); --btn: var(--c3); --btn-tx: #fff; }
-.tone-white { --bg: #fff; --tx: var(--c3); --btn: var(--c3); --btn-tx: #fff; }
-.tone-ink { --bg: var(--c3); --tx: #fff; --btn: var(--c1); --btn-tx: var(--c3); }
+.tone-paper { --bg: var(--paper); --tx: var(--ink); --btn: var(--red); --btn-tx: #fff; }
+.tone-white { --bg: #fff; --tx: var(--ink); --btn: var(--red); --btn-tx: #fff; }
+.tone-tint { --bg: var(--tint); --tx: var(--ink); --btn: var(--red); --btn-tx: #fff; }
+.tone-ink { --bg: var(--ink); --tx: #fff; --btn: var(--red); --btn-tx: #fff; }
+.tone-red { --bg: var(--red); --tx: #fff; --btn: #fff; --btn-tx: var(--ink); }
 [class*='tone-'] { background: var(--bg); color: var(--tx); }
 
 body {
-  background: var(--c1);
-  color: var(--c3);
+  background: var(--paper);
+  color: var(--ink);
   font: 16px/1.55 Figtree, system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
 }
 
-:focus-visible { outline: 3px solid var(--tx, var(--c3)); outline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--tx, var(--ink)); outline-offset: 3px; }
 /* Headings that receive focus from a script are not controls */
 [tabindex='-1']:focus-visible { outline: none; }
 
@@ -50,6 +51,7 @@ h3.big { font-size: clamp(24px, 2.4vw, 32px); line-height: 1.12; }
 .lead { font-size: clamp(17px, 1.5vw, 20px); font-weight: 500; max-width: 46ch; }
 .t-head { color: var(--tx); }
 .t-body { color: color-mix(in srgb, var(--tx) 90%, var(--bg)); }
+.tone-red .t-body { color: var(--tx); }
 
 .g-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem;
@@ -133,7 +135,7 @@ h3.big { font-size: clamp(24px, 2.4vw, 32px); line-height: 1.12; }
 /* Names of the layers, shown once they are apart */
 .layer-tag {
   position: absolute; bottom: 103%; left: 0; padding: 3px 9px; white-space: nowrap; font: 700 14px/1.55 Figtree, system-ui, sans-serif;
-  background: var(--c3); color: #fff; opacity: calc(var(--o, 0) * 3 - 2);
+  background: #fff; color: var(--ink); opacity: calc(var(--o, 0) * 3 - 2);
 }
 .slab-shadow, .traveller-shadow {
   width: calc(var(--w) * 1.05); height: calc(var(--w) * 0.13);
@@ -184,7 +186,7 @@ h3.big { font-size: clamp(24px, 2.4vw, 32px); line-height: 1.12; }
 .hero .stage { --w: clamp(220px, 23vw, 312px); --az: 5; perspective-origin: calc(var(--w) * 0.5) calc(var(--w) * 0.81); grid-column: 2; grid-row: 1 / span 2; padding-right: 1vw; }
 .picker { display: flex; gap: 8px; }
 .picker button { flex: 0 1 58px; padding: 3px; border: 3px solid transparent; }
-.picker button[aria-pressed='true'] { border-color: var(--c3); }
+.picker button[aria-pressed='true'] { border-color: var(--ink); }
 .picker img { display: block; width: 100%; height: auto; }
 @media (max-width: 800px) {
   .hero { grid-template-columns: minmax(0, 1fr); }
@@ -233,8 +235,8 @@ h3.big { font-size: clamp(24px, 2.4vw, 32px); line-height: 1.12; }
   box-shadow: 0 26px 26px -14px rgba(0, 0, 0, 0.4); margin-top: -5px;
 }
 .shelf-tags { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); justify-items: center; padding-top: 18px; }
-.shelf-tags li { width: min(92%, 190px); padding: 9px 10px; background: #fff; color: var(--c3); text-align: center; font-size: 14px; line-height: 1.35; border: 3px solid transparent; }
-.shelf-tags li.on { border-color: var(--c3); }
+.shelf-tags li { width: min(92%, 190px); padding: 9px 10px; background: #fff; color: var(--ink); text-align: center; font-size: 14px; line-height: 1.35; border: 3px solid transparent; }
+.shelf-tags li.on { border-color: var(--ink); }
 @media (max-width: 800px) {
   .shelf-scroll { overflow-x: auto; margin-inline: calc(max(5vw, 16px) * -1); padding-inline: max(5vw, 16px); }
   .shelf-inner { width: 780px; }
@@ -254,7 +256,7 @@ h3.big { font-size: clamp(24px, 2.4vw, 32px); line-height: 1.12; }
 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 
 @media (prefers-reduced-motion: reduce) {
-  html, html.ready { scroll-behavior: auto; transition: none; }
+  html { scroll-behavior: auto; }
   .slab, .g-btn, .shelf-row button, .shelf-tags li { transition: none; }
   .g-btn:not(:disabled):hover { transform: none; }
   .slab-spin, .seal-in, .animate-fade-in { animation: none; }

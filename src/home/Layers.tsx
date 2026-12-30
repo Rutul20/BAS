@@ -1,7 +1,7 @@
 // The slab comes apart while this section scrolls past, then closes again. The travelling slab
 // (Traveller.tsx) does the opening; this section gives it a place to do it.
 import Slab from '../components/Slab'
-import { useCardTheme } from '../theme/CardTheme'
+import { usePickedCard } from '../theme/PickedCard'
 import { JOURNEY } from '../theme/useTilt'
 
 const parts: { name: string; text: string }[] = [
@@ -12,9 +12,9 @@ const parts: { name: string; text: string }[] = [
 ]
 
 export default function Layers(): JSX.Element {
-  const { card } = useCardTheme()
+  const { card } = usePickedCard()
   return (
-    <section className="tone-second layers">
+    <section className="tone-ink layers">
       <div className="layers-pin">
         <div className="wrap layers-grid">
           <div className="layers-text">

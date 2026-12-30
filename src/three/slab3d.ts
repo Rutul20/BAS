@@ -176,9 +176,14 @@ export function createSlab3d(canvas: HTMLCanvasElement, onChange: () => void): S
   const studio = new CanvasTexture(studioArt[0])
   studio.mapping = EquirectangularReflectionMapping
   studio.colorSpace = SRGBColorSpace
-  scene.environment = room.fromEquirectangular(studio).texture
+  const reflections: Texture = room.fromEquirectangular(studio).texture
   studio.dispose()
-  scene.environmentRotation.y = 4.2 // puts one light strip across the slab in its resting pose
+  // Set on each material, not on the scene: three.js ignores envMapIntensity for a scene's environment
+  const glossy = (options: ConstructorParameters<typeof MeshPhysicalMaterial>[0]): MeshPhysicalMaterial => {
+    const m: MeshPhysicalMaterial = shine({ envMap: reflections, ...options })
+    m.envMapRotation.y = 4.55 // keeps the light strips off the slab in its resting pose, so they only cross it as it turns
+    return m
+  }
 
   // The case: two bevelled halves that meet in a seam, like a real welded slab
   const depth: number = THICK / 2 - BEVEL * 2
@@ -194,8 +199,8 @@ export function createSlab3d(canvas: HTMLCanvasElement, onChange: () => void): S
   const clearFace = new MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.07, depthWrite: false })
   const clearEdge = new MeshBasicMaterial({ color: 0xc3cad3, transparent: true, opacity: 0.55, depthWrite: false })
   // The flat faces reflect faintly so the card stays readable; the bevelled edges catch the lights fully
-  const faceShine: MeshPhysicalMaterial = shine({ roughness: 0.05, envMapIntensity: 1.1 })
-  const edgeShine: MeshPhysicalMaterial = shine({ roughness: 0.04, clearcoat: 1, clearcoatRoughness: 0.03, envMapIntensity: 2.6 })
+  const faceShine: MeshPhysicalMaterial = glossy({ roughness: 0.05, envMapIntensity: 0.15 })
+  const edgeShine: MeshPhysicalMaterial = glossy({ roughness: 0.04, clearcoat: 1, clearcoatRoughness: 0.03, envMapIntensity: 1 })
 
   const shell = (z: number, order: number): Group => {
     const g = new Group()
@@ -237,7 +242,7 @@ export function createSlab3d(canvas: HTMLCanvasElement, onChange: () => void): S
   // Foil: a thin film over the artwork that reflects the room in shifting colors
   const foil = new Mesh(
     artShape,
-    shine({ roughness: 0.22, ior: 2.1, iridescence: 1, iridescenceIOR: 1.9, iridescenceThicknessMinimum: 180, iridescenceThicknessMaximum: 620, envMapIntensity: 0.45 })
+    glossy({ roughness: 0.22, ior: 2.1, iridescence: 1, iridescenceIOR: 1.9, iridescenceThicknessMinimum: 180, iridescenceThicknessMaximum: 620, envMapIntensity: 0.3 })
   )
   foil.renderOrder = 5
   art.position.y = foil.position.y = artAt.y
@@ -355,7 +360,7 @@ export function createSlab3d(canvas: HTMLCanvasElement, onChange: () => void): S
       stripTex.dispose()
       cardBackTex.dispose()
       labelBackTex.dispose()
-      scene.environment?.dispose()
+      reflections.dispose()
       room.dispose()
       renderer.dispose()
     }

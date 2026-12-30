@@ -15,7 +15,7 @@ export default function HowItWorks(): JSX.Element {
           <h2 className="big">Getting a card graded</h2>
           <ol className="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-10">
             {steps.map((s, i) => (
-              <li key={s.title} className="border-t-[6px] border-[var(--c1)] pt-4">
+              <li key={s.title} className="border-t-[6px] border-[var(--red)] pt-4">
                 <span aria-hidden="true" className="num text-[56px] leading-none block">
                   {i + 1}
                 </span>
@@ -29,7 +29,7 @@ export default function HowItWorks(): JSX.Element {
 
       <section id="sell" className="tone-tint band">
         <div className="wrap grid lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] gap-6">
-          <div className="tone-main p-7 sm:p-12">
+          <div className="tone-ink p-7 sm:p-12">
             <h2 className="big">Rather sell it?</h2>
             <p className="lead mt-5">We'll make you an offer, or look for a buyer for you. You can sell a card we've graded, or ask us about one we haven't seen yet.</p>
             <ContactButtons className="mt-8" />

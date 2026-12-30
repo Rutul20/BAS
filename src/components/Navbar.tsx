@@ -17,7 +17,7 @@ export default function Navbar(): JSX.Element {
 
   return (
     <header
-      className="tone-main relative md:sticky top-0 z-50"
+      className="tone-paper relative md:sticky top-0 z-50"
       onKeyDown={(e): void => {
         if (e.key === 'Escape') setOpen(false)
       }}
@@ -54,7 +54,7 @@ export default function Navbar(): JSX.Element {
         </button>
       </div>
       {open && (
-        <nav id="menu" aria-label="Main" className="md:hidden wrap pb-5 flex flex-col absolute inset-x-0 top-full tone-main shadow-[0_24px_24px_-16px_rgba(0,0,0,0.35)]">
+        <nav id="menu" aria-label="Main" className="md:hidden wrap pb-5 flex flex-col absolute inset-x-0 top-full tone-paper shadow-[0_24px_24px_-16px_rgba(0,0,0,0.35)]">
           {links.map((l) => (
             <Link key={l.name} to={l.to} onClick={(): void => setOpen(false)} className="py-3 text-lg font-semibold border-t border-current">
               {l.name}

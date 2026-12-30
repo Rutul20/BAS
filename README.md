@@ -24,7 +24,7 @@ This project is configured for **automatic continuous deployment to GitHub Pages
 
 ## Design
 
-- **Color**: the picked card sets four colors for the whole site. They live with each card in `src/data/cards.ts`.
+- **Color**: one fixed palette, Porcelain `#F8F7F4`, Black `#202020` and Burnt Red `#C84B31`, set at the top of `src/index.css`. The slab labels repeat it in `src/components/slabFaces.ts`. Picking a card changes the slab, not the colors.
 - **Slabs**: drawn in CSS 3D (`src/components/Slab.tsx` and the Slab part of `src/index.css`).
 - **Type**: Anton for headings, Figtree for text.
 - **Contact details**: `src/data/contact.ts`. The phone number and email there are still placeholders and need replacing.

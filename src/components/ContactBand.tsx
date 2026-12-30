@@ -2,7 +2,7 @@ import { EMAIL, PHONE, emailHref, phoneHref } from '../data/contact'
 
 export default function ContactBand(): JSX.Element {
   return (
-    <section id="contact" className="tone-second band">
+    <section id="contact" className="tone-red band">
       <div className="wrap">
         <h2 className="big">Tell us about your card</h2>
         <p className="lead t-body mt-4">

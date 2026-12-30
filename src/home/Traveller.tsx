@@ -4,7 +4,7 @@
 import { useEffect, useRef } from 'react'
 import Slab from '../components/Slab'
 import { cards } from '../data/cards'
-import { useCardTheme } from '../theme/CardTheme'
+import { usePickedCard } from '../theme/PickedCard'
 import { useTilt } from '../theme/useTilt'
 import { type Slab3d } from '../three/slab3d'
 
@@ -39,7 +39,7 @@ const trip = (leave: number, from: number, to: number, arrive: number): number =
   clamp((leave - from) / Math.max(120, leave + (to - from) - arrive))
 
 export default function Traveller(): JSX.Element {
-  const { card } = useCardTheme()
+  const { card } = usePickedCard()
   const ref = useRef<HTMLDivElement>(null)
   const slot = useRef<number>(0)
   const kick = useRef<() => void>((): void => undefined)

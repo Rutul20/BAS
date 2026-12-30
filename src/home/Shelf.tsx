@@ -1,21 +1,21 @@
 import { useRef, type CSSProperties } from 'react'
 import Slab from '../components/Slab'
 import { cards } from '../data/cards'
-import { useCardTheme } from '../theme/CardTheme'
+import { usePickedCard } from '../theme/PickedCard'
 import { useTilt } from '../theme/useTilt'
 
 export default function Shelf(): JSX.Element {
-  const { card, pick } = useCardTheme()
+  const { card, pick } = usePickedCard()
   const row = useRef<HTMLDivElement>(null)
   useTilt(row)
   const picked: number = cards.findIndex((c) => c.id === card.id)
 
   return (
-    <section id="shelf" className="tone-main band">
+    <section id="shelf" className="tone-paper band">
       <div className="wrap">
         <div className="shelf-head">
           <h2 className="big">Made to be shown off</h2>
-          <p className="lead">Pick one, and the whole site takes its colors. These are example cards, to show how a finished slab looks.</p>
+          <p className="lead">Pick one, and it becomes the slab you see across the site. These are example cards, to show how a finished slab looks.</p>
         </div>
         <div className="shelf-scroll">
           <div className="shelf-inner">

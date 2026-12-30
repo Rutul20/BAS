@@ -69,7 +69,7 @@ function Segmented<T extends string>({ label, value, options, onChange }: Segmen
   return (
     <div>
       <span className="block text-sm font-semibold t-body mb-2">{label}</span>
-      <div role="group" aria-label={label} className="flex gap-1 p-1 bg-[color-mix(in_srgb,var(--c1)_34%,#fff)]">
+      <div role="group" aria-label={label} className="flex gap-1 p-1 bg-[var(--tint)]">
         {options.map((o) => (
           <button
             key={o.value}
@@ -77,7 +77,7 @@ function Segmented<T extends string>({ label, value, options, onChange }: Segmen
             aria-pressed={o.value === value}
             onClick={(): void => onChange(o.value)}
             className={`flex-1 min-h-[44px] px-2 text-[15px] font-bold transition-colors ${
-              o.value === value ? 'bg-[var(--c3)] text-white' : 'text-[var(--c3)] hover:bg-white/70'
+              o.value === value ? 'bg-[var(--ink)] text-white' : 'text-[var(--ink)] hover:bg-white/70'
             }`}
           >
             {o.label}
@@ -426,7 +426,7 @@ export default function GradingBench(): JSX.Element {
                     <span
                       key={f.id}
                       aria-hidden="true"
-                      className="absolute rounded-[50%] border-[3px] border-white shadow-[0_0_0_2px_var(--c3),inset_0_0_0_2px_var(--c3)] pointer-events-none animate-fade-in motion-reduce:animate-none"
+                      className="absolute rounded-[50%] border-[3px] border-white shadow-[0_0_0_2px_var(--ink),inset_0_0_0_2px_var(--ink)] pointer-events-none animate-fade-in motion-reduce:animate-none"
                       style={{
                         animationDelay: `${300 + i * RING_STEP}ms`,
                         animationFillMode: 'both',
@@ -436,7 +436,7 @@ export default function GradingBench(): JSX.Element {
                         height: pct(f.area.ry * 2, CARD_H)
                       }}
                     >
-                      <span className="absolute -top-3 left-1/2 -translate-x-1/2 min-w-6 h-6 px-1.5 rounded-full bg-white text-[var(--c3)] text-xs font-black flex items-center justify-center">
+                      <span className="absolute -top-3 left-1/2 -translate-x-1/2 min-w-6 h-6 px-1.5 rounded-full bg-white text-[var(--ink)] text-xs font-black flex items-center justify-center">
                         {i + 1}
                       </span>
                     </span>
@@ -448,7 +448,7 @@ export default function GradingBench(): JSX.Element {
               <span
                 key={`${p.x}-${p.y}`}
                 aria-hidden="true"
-                className="absolute w-5 h-5 -ml-2.5 -mt-2.5 rounded-full bg-[var(--c1)] border-[3px] border-black pointer-events-none"
+                className="absolute w-5 h-5 -ml-2.5 -mt-2.5 rounded-full bg-[var(--red)] border-[3px] border-black pointer-events-none"
                 style={{ left: pct(p.x, CARD_W), top: pct(p.y, CARD_H) }}
               />
             ))}
@@ -473,7 +473,7 @@ export default function GradingBench(): JSX.Element {
                     aria-valuetext={`Borders read ${share}/${100 - share}`}
                     onKeyDown={(e): void => onGuideKey(e, key)}
                     onFocus={(): void => setActiveGuide(key)}
-                    className="absolute top-[62%] left-1/2 -translate-x-1/2 w-11 h-11 rounded-full bg-white text-[var(--c3)] border-2 border-black flex items-center justify-center text-base font-black cursor-ew-resize touch-none pointer-events-auto"
+                    className="absolute top-[62%] left-1/2 -translate-x-1/2 w-11 h-11 rounded-full bg-white text-[var(--ink)] border-2 border-black flex items-center justify-center text-base font-black cursor-ew-resize touch-none pointer-events-auto"
                   >
                     <span aria-hidden="true">↔</span>
                   </div>
@@ -507,7 +507,7 @@ export default function GradingBench(): JSX.Element {
                 {tool === 'loupe' && (
                   <span
                     aria-hidden="true"
-                    className="absolute left-1/2 top-1/2 w-2 h-2 -ml-1 -mt-1 rounded-full bg-[var(--c1)] border border-black"
+                    className="absolute left-1/2 top-1/2 w-2 h-2 -ml-1 -mt-1 rounded-full bg-[var(--red)] border border-black"
                   />
                 )}
               </div>
@@ -588,7 +588,7 @@ export default function GradingBench(): JSX.Element {
               )}
             </div>
 
-            <div className="mt-2 pt-6 border-t border-[color-mix(in_srgb,var(--c3)_25%,#fff)]">
+            <div className="mt-2 pt-6 border-t border-[color-mix(in_srgb,var(--ink)_25%,#fff)]">
               <div className="flex items-end justify-between gap-4">
                 <label htmlFor="bench-grade" className="text-lg font-black t-head">
                   Your grade
@@ -607,7 +607,7 @@ export default function GradingBench(): JSX.Element {
                 value={guess}
                 aria-valuetext={`${guess}, ${gradeName(guess)}`}
                 onChange={(e): void => setGuess(Number(e.target.value))}
-                className="w-full h-11 mt-3 accent-[var(--c3)] rounded-full"
+                className="w-full h-11 mt-3 accent-[var(--ink)] rounded-full"
               />
               <button type="button" disabled={!art} onClick={lockIn} className="g-btn g-btn-primary w-full mt-4 disabled:opacity-50">
                 Lock in my grade
@@ -615,18 +615,18 @@ export default function GradingBench(): JSX.Element {
             </div>
           </>
         ) : (
-          <div className="mt-7 pt-6 border-t border-[color-mix(in_srgb,var(--c3)_25%,#fff)] animate-fade-in motion-reduce:animate-none">
+          <div className="mt-7 pt-6 border-t border-[color-mix(in_srgb,var(--ink)_25%,#fff)] animate-fade-in motion-reduce:animate-none">
             <h3 ref={resultRef} tabIndex={-1} className="big outline-none">
               {verdict(guess, found.size)}
             </h3>
             <dl className="mt-5 grid grid-cols-2 gap-3">
-              <div className="bg-[color-mix(in_srgb,var(--c1)_34%,#fff)] px-4 py-3">
+              <div className="bg-[var(--tint)] px-4 py-3">
                 <dt className="text-[15px] font-semibold t-body">You said</dt>
                 <dd className="text-4xl num t-head">{guess}</dd>
               </div>
-              <div className="bg-[var(--c3)] px-4 py-3 text-white">
+              <div className="bg-[var(--ink)] px-4 py-3 text-white">
                 <dt className="text-sm font-bold text-white/80">Demo answer</dt>
-                <dd className="text-4xl num text-[var(--c1)]">{BAS_GRADE}</dd>
+                <dd className="text-4xl num">{BAS_GRADE}</dd>
               </div>
             </dl>
             <p className="mt-5 text-sm font-bold t-head">
@@ -641,11 +641,11 @@ export default function GradingBench(): JSX.Element {
                     <button
                       type="button"
                       onClick={(): void => showFlaw(f)}
-                      className="w-full text-left flex items-start gap-3 px-3 py-2.5 hover:bg-[color-mix(in_srgb,var(--c1)_34%,#fff)] transition-colors"
+                      className="w-full text-left flex items-start gap-3 px-3 py-2.5 hover:bg-[var(--tint)] transition-colors"
                     >
                       <span
                         className={`mt-0.5 w-6 h-6 shrink-0 rounded-full flex items-center justify-center ${
-                          ok ? 'bg-[var(--c3)] text-white' : 'bg-[var(--c2)] text-[var(--c4)]'
+                          ok ? 'bg-[var(--ink)] text-white' : 'bg-[var(--red)] text-white'
                         }`}
                       >
                         {ok ? <Check aria-hidden="true" className="w-4 h-4 stroke-[3]" /> : <X aria-hidden="true" className="w-4 h-4 stroke-[3]" />}
