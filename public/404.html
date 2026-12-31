@@ -6,8 +6,9 @@
     <script>
       // Single Page Apps for GitHub Pages
       // MIT License - https://github.com/rafgraph/spa-github-pages
-      var pathSegmentsToKeep = 1;
       var l = window.location;
+      // On github.io the site sits under /BAS/. On its own domain it is at the root.
+      var pathSegmentsToKeep = /\.github\.io$/.test(l.hostname) ? 1 : 0;
       l.replace(
         l.protocol +
           '//' +

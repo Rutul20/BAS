@@ -6,6 +6,7 @@ Website for BAS, a trading card grading service. Visitors call or email for a qu
 
 This project is configured for **automatic continuous deployment to GitHub Pages** via GitHub Actions.
 
+- **Website**: `https://basgrading.in`, served by GitHub Pages. The domain is set in the repository's Settings > Pages.
 - **GitHub Pages URL**: `https://rutul20.github.io/BAS/`
 - Every push to the `main` branch automatically triggers `.github/workflows/deploy.yml` to build and deploy the latest version.
 
