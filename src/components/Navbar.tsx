@@ -5,7 +5,7 @@ import { phoneHref } from '../data/contact'
 
 const links: { name: string; to: string }[] = [
   { name: 'Get a card graded', to: '/#how-it-works' },
-  { name: 'Pricing', to: '/#pricing' },
+  // { name: 'Pricing', to: '/#pricing' }, // hidden with the price board (home/HowItWorks.tsx)
   { name: 'Sell a card', to: '/#sell' },
   { name: 'Grading scale', to: '/grading-scale' }
 ]

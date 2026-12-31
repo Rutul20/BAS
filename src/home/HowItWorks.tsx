@@ -1,9 +1,9 @@
 import ContactButtons from '../components/ContactButtons'
-import Pricing from './Pricing'
+// import Pricing from './Pricing' // the price board, hidden for now
 
 const steps: { title: string; text: string }[] = [
-  { title: 'Pick a plan', text: 'Four plans, priced by how fast you want your card back.' },
-  { title: 'Call or email to book', text: 'Tell us which card you have and which plan you want.' },
+  { title: 'Call or email', text: 'Tell us which card you have. Photos of the front and back help.' },
+  { title: 'Get your quote', text: 'We quote you by phone or email. Nothing happens until you agree.' },
   { title: 'Send us the card', text: "We'll tell you how to pack it and where to post it." },
   { title: 'Get it back graded', text: 'We grade it, seal it in a slab and send it home.' }
 ]
@@ -28,14 +28,15 @@ export default function HowItWorks(): JSX.Element {
         </div>
       </section>
 
-      <Pricing />
+      {/* Hidden for now. To bring it back, also restore its links in Navbar.tsx and Footer.tsx. */}
+      {/* <Pricing /> */}
 
       <section id="sell" className="tone-tint band">
         <div className="wrap grid lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] gap-6">
           <div className="tone-ink p-7 sm:p-12">
             <h2 className="big">Rather sell it?</h2>
             <p className="lead mt-5">We'll make you an offer, or look for a buyer for you. You can sell a card we've graded, or ask us about one we haven't seen yet.</p>
-            <ContactButtons call="Call us" className="mt-8" />
+            <ContactButtons className="mt-8" />
           </div>
           <div className="tone-white p-7 sm:p-10 flex flex-col justify-end">
             <p className="font-semibold">Coming later</p>

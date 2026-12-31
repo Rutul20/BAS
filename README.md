@@ -1,6 +1,6 @@
 # BAS Grading Authority
 
-Website for BAS, a trading card grading service. Visitors pick a plan and call or email to book; there is no submission form. Built with React 18, TypeScript, Tailwind CSS, and Vite.
+Website for BAS, a trading card grading service. Visitors call or email for a quote; there is no submission form. Built with React 18, TypeScript, Tailwind CSS, and Vite.
 
 ## 🚀 Live Demo & Deployment
 
@@ -27,7 +27,7 @@ This project is configured for **automatic continuous deployment to GitHub Pages
 - **Color**: one fixed palette, Porcelain `#F8F7F4`, Black `#202020` and Burnt Red `#C84B31`, set at the top of `src/index.css`. The slab has its own black and gold label, painted in `src/components/slabFaces.ts`. Picking a card changes the slab, not the colors.
 - **Slabs**: the main slab is a three.js model (`src/three/slab3d.ts`). The shelf and game slabs, and the fallback, are drawn in CSS 3D (`src/components/Slab.tsx` and the Slab part of `src/index.css`).
 - **Type**: Anton for headings, Figtree for text.
-- **Prices**: `src/data/plans.ts` holds the four plans, in rupees.
+- **Prices**: `src/data/plans.ts` holds the four plans, in rupees. The price board (`src/home/Pricing.tsx`) is commented out for now, in `src/home/HowItWorks.tsx`.
 - **Contact details**: `src/data/contact.ts`.
 
 ---
